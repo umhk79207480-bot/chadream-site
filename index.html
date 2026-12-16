@@ -130,24 +130,43 @@ button{font-family:inherit;color:inherit}
 .hero-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
 .hero-chips span{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;font-size:12.5px;font-weight:600;background:var(--bg-soft);border:1px solid var(--line);color:var(--ink-2)}
 .hero-chips i{width:5px;height:5px;border-radius:50%;background:var(--accent);flex:none}
-.stat{background:var(--navy);color:#fff;border-radius:var(--r-lg);padding:22px 22px 20px;box-shadow:var(--shadow-3);position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.07)}
-.stat::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 100% 0%,rgba(225,29,72,.35),transparent 58%)}
-.stat > *{position:relative}
-.stat .sl{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.6)}
-.stat .sv{display:flex;align-items:baseline;gap:6px;margin-top:6px}
-.stat .sv b{font-family:var(--mono);font-size:clamp(32px,4.2vw,42px);font-weight:700;letter-spacing:-.05em;line-height:1;color:#fff}
-.stat .sv span{font-size:14px;font-weight:600;color:rgba(255,255,255,.75)}
-.stat .rows{margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.14);display:grid;gap:5px;font-size:12px;color:rgba(255,255,255,.7)}
-.stat .rows div{display:flex;justify-content:space-between;gap:8px}
-.stat .rows b{color:#fff;font-family:var(--mono);font-weight:700}
-@media (max-width:860px){.hero-in{grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}.stat{padding:16px 18px}.stat .sv b{font-size:30px}}
+/* hero quick links (유튜브·인스타·카카오·무료견적) */
+.hlinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;min-width:0}
+.hlink{--hg:rgba(225,29,72,.32);--hb:rgba(255,255,255,.22);appearance:none;position:relative;display:flex;flex-direction:column;align-items:stretch;gap:9px;min-width:0;padding:13px 13px 12px;border-radius:16px;border:1px solid rgba(255,255,255,.09);background:linear-gradient(155deg,#1D2944 0%,#141B2D 56%,#0C121E 100%);color:#fff;font:inherit;text-align:left;text-decoration:none;cursor:pointer;overflow:hidden;box-shadow:var(--shadow-2);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.hlink::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(130% 110% at 100% 0%,var(--hg),transparent 62%)}
+.hlink > *{position:relative;z-index:1}
+.hlink:hover{transform:translateY(-2px);border-color:var(--hb);box-shadow:var(--shadow-3)}
+.hlink:active{transform:translateY(0)}
+.hl-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.hl-ico{width:40px;height:40px;flex:none;border-radius:12px;display:grid;place-items:center;overflow:hidden;box-shadow:0 6px 14px rgba(0,0,0,.28)}
+.hl-ico svg{width:24px;height:24px;display:block}
+.hl-go{width:15px;height:15px;flex:none;margin:2px 0 0;color:rgba(255,255,255,.42);transition:color .18s,transform .18s}
+.hlink:hover .hl-go{color:#fff;transform:translate(1px,-1px)}
+.hl-tx{display:block;min-width:0}
+.hl-tx b{display:block;font-size:14px;font-weight:800;letter-spacing:-.03em;line-height:1.3;color:#fff;word-break:keep-all;overflow-wrap:anywhere}
+.hl-sub{display:block;margin-top:2px;font-size:11.5px;font-weight:600;line-height:1.35;color:rgba(255,255,255,.64);word-break:keep-all;overflow-wrap:anywhere}
+.hlink.yt{--hg:rgba(255,0,0,.34);--hb:rgba(255,72,72,.55)}
+.hlink.yt .hl-ico{background:#fff}
+.hlink.ig{--hg:rgba(221,42,123,.36);--hb:rgba(232,80,150,.6)}
+.hlink.ig .hl-ico{background:linear-gradient(45deg,#F58529 0%,#DD2A7B 48%,#8134AF 78%,#515BD4 100%)}
+.hlink.ig .hl-ico svg{width:22px;height:22px}
+.hlink.kk{--hg:rgba(254,229,0,.24);--hb:rgba(254,229,0,.55)}
+.hlink.kk .hl-ico{background:#FEE500}
+.hlink.q{--hg:rgba(225,29,72,.4);--hb:rgba(244,63,94,.62)}
+.hlink.q .hl-ico{background:radial-gradient(circle at 50% 42%,rgba(226,190,110,.3),rgba(255,255,255,.05) 70%);border:1px solid rgba(226,190,110,.45)}
+.hlink.q .hl-ico img{width:30px;height:30px;display:block;object-fit:contain}
+@media (max-width:860px){.hero-in{grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}.hlink{padding:12px 12px 11px}}
 @media (max-width:600px){
   .hero{padding-top:16px}.hero .lead{margin-top:10px;font-size:13px;line-height:1.6}
   .hero-chips{margin-top:12px;gap:6px}.hero-chips span{font-size:11.5px;padding:5px 9px}
-  .stat{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 12px;padding:13px 15px}
-  .stat .sv{margin-top:2px}.stat .sv b{font-size:25px}
-  .stat .rows{margin-top:0;padding-top:0;border-top:0;font-size:10.5px;gap:2px;justify-items:end}
-  .stat .rows div{justify-content:flex-end;gap:6px}
+  .hlinks{gap:8px}
+  .hlink{gap:7px;padding:11px 11px 10px;border-radius:14px}
+  .hl-ico{width:36px;height:36px;border-radius:11px}
+  .hl-ico svg{width:21px;height:21px}
+  .hlink.ig .hl-ico svg{width:19px;height:19px}
+  .hlink.q .hl-ico img{width:26px;height:26px}
+  .hl-tx b{font-size:12.5px}
+  .hl-sub{font-size:10.5px}
 }
 
 /* promo */
@@ -694,13 +713,35 @@ body.qm-lock{overflow:hidden}
           <span><i></i>최저가 비교</span>
         </div>
       </div>
-      <div class="stat">
-        <p class="sl">즉시출고 재고</p>
-        <p class="sv"><b>1,355</b><span>대</span></p>
-        <div class="rows">
-          <div><span>차종</span><b>34</b></div>
-          <div><span>기준</span><b>12.15</b></div>
-        </div>
+      <div class="hlinks" role="group" aria-label="채널 바로가기와 무료 견적">
+        <a class="hlink yt" href="https://www.youtube.com/@today_mycar" target="_blank" rel="noopener">
+          <span class="hl-top">
+            <span class="hl-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.7" y="4.6" width="20.6" height="14.8" rx="4.4" fill="#FF0000"/><path d="M9.9 8.6v6.8l5.9-3.4z" fill="#fff"/></svg></span>
+            <svg class="hl-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </span>
+          <span class="hl-tx"><b>유튜브 오늘부터내차</b><span class="hl-sub">실출고 쇼츠·꿀팁</span></span>
+        </a>
+        <a class="hlink ig" href="https://www.instagram.com/today_mycar/" target="_blank" rel="noopener">
+          <span class="hl-top">
+            <span class="hl-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.1" cy="6.9" r="1.1" fill="#fff" stroke="none"/></svg></span>
+            <svg class="hl-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </span>
+          <span class="hl-tx"><b>인스타그램 @today_mycar</b><span class="hl-sub">매일 출고 피드</span></span>
+        </a>
+        <a class="hlink kk" href="https://pf.kakao.com/_zWMDX/chat" target="_blank" rel="noopener">
+          <span class="hl-top">
+            <span class="hl-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.1C6.9 4.1 2.8 7.4 2.8 11.4c0 2.5 1.7 4.7 4.2 6-.2.8-.8 2.7-.9 3.1-.1.4.2.5.6.3.4-.2 3-2.1 3.6-2.5.5.1 1.1.1 1.7.1 5.1 0 9.2-3.3 9.2-7.3S17.1 4.1 12 4.1z" fill="#3C1E1C"/></svg></span>
+            <svg class="hl-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </span>
+          <span class="hl-tx"><b>카카오톡 채널 상담</b><span class="hl-sub">실시간 09:00~20:00</span></span>
+        </a>
+        <button class="hlink q" type="button" data-qm-open>
+          <span class="hl-top">
+            <span class="hl-ico" aria-hidden="true"><img src="assets/cd-logo.png" alt="" width="30" height="30" decoding="async"></span>
+            <svg class="hl-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+          </span>
+          <span class="hl-tx"><b>1분 무료 견적 신청</b><span class="hl-sub">보증금 0원 맞춤 비교</span></span>
+        </button>
       </div>
     </div>
   </section>
