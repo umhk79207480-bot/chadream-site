@@ -388,6 +388,50 @@ button{font-family:inherit;color:inherit}
   .rfeat-note{max-width:none;text-align:left}
 }
 
+/* real delivery review carousel (실출고 후기 분할·자동 슬라이드) */
+.rcar-pager{margin-top:24px;margin-bottom:32px}
+.rcar.is-init .rcar-view{overflow:hidden;margin:-6px;padding:6px}
+.rcar.is-init .rcar-track{display:flex;align-items:stretch;transition:transform .62s cubic-bezier(.22,.61,.36,1);will-change:transform}
+.rcar.is-init .rcar-track.is-dragging{transition:none}
+.rcar.is-init .rcar-page{flex:0 0 100%;min-width:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.rcar.is-init .rcar-clone{pointer-events:none}
+.rcar.is-init .rcar-page .rfeat{display:flex;flex-direction:column;height:100%;min-width:0;margin-bottom:0}
+.rcar.is-init .rcar-page .rfeat-main figcaption{left:10px;right:10px;bottom:9px;font-size:9px;letter-spacing:.05em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rcar.is-init .rcar-page .rfeat-body{flex:1 1 auto;display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:flex-start;gap:12px;padding:14px 16px 16px}
+.rcar.is-init .rcar-page .rfeat-copy{flex:0 0 auto;min-width:0}
+.rcar.is-init .rcar-page .rfeat-badge{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
+.rcar.is-init .rcar-page .rfeat-copy h3{margin-top:5px;font-size:15.5px;line-height:1.38;letter-spacing:-.03em;word-break:keep-all;overflow-wrap:anywhere}
+.rcar.is-init .rcar-page .rfeat-desc{margin-top:6px;font-size:12px;line-height:1.55}
+.rcar.is-init .rcar-page .rfeat-act{margin-top:auto;align-items:stretch;gap:8px}
+.rcar.is-init .rcar-page .rfeat-act .btn{width:100%;height:auto;min-height:40px;padding:9px 12px;font-size:13px;line-height:1.3;letter-spacing:-.03em;white-space:normal;text-align:center}
+.rcar.is-init .rcar-page .rfeat-act .btn svg{flex:none}
+.rcar.is-init .rcar-page .rfeat-note{max-width:none;text-align:left;font-size:10.5px;line-height:1.45}
+@media (max-width:860px){
+  .rcar.is-init .rcar-page{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .rcar.is-init .rcar-page .rfeat-body{padding:12px 14px 14px;gap:10px}
+  .rcar.is-init .rcar-page .rfeat-copy h3{font-size:14.5px}
+  .rcar.is-init .rcar-page .rfeat-act .btn{font-size:12.5px;min-height:38px;padding:8px 10px}
+  .rcar.is-init .rcar-page .rfeat-note{font-size:10px}
+}
+@media (max-width:600px){
+  .rcar.is-init .rcar-view{margin:-4px;padding:4px}
+  .rcar.is-init .rcar-page{gap:10px}
+  .rcar.is-init .rcar-page .rfeat-side{display:none}
+  .rcar.is-init .rcar-page .rfeat-main figcaption{left:8px;right:8px;bottom:7px;font-size:7.5px;letter-spacing:.03em}
+  .rcar.is-init .rcar-page .rfeat-body{padding:9px 10px 11px;gap:8px}
+  .rcar.is-init .rcar-page .rfeat-badge{font-size:8.5px;letter-spacing:.01em;margin-top:0}
+  .rcar.is-init .rcar-page .rfeat-copy h3{margin-top:4px;font-size:12.5px;line-height:1.36}
+  .rcar.is-init .rcar-page .rfeat-desc{margin-top:4px;font-size:10px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .rcar.is-init .rcar-page .rfeat-act{gap:6px}
+  .rcar.is-init .rcar-page .rfeat-act .btn{min-height:32px;padding:7px 8px;font-size:10.5px;border-radius:9px;gap:3px}
+  .rcar.is-init .rcar-page .rfeat-act .btn .ar{display:none}
+  .rcar.is-init .rcar-page .rfeat-note{font-size:8.5px;line-height:1.42}
+  .rcar-pager{margin-top:18px;margin-bottom:26px}
+}
+@media (prefers-reduced-motion:reduce){
+  .rcar.is-init .rcar-track{transition-duration:.01s}
+}
+
 /* band */
 .band{position:relative;overflow:hidden;border-radius:24px;background:linear-gradient(150deg,#1B2742 0%,#141B2D 52%,#0B101B 100%);color:#fff;padding:clamp(26px,4.4vw,50px);display:grid;grid-template-columns:minmax(0,1.2fr) auto;gap:24px;align-items:center;box-shadow:var(--shadow-3)}
 .band::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(80% 120% at 100% 0%,rgba(225,29,72,.42),transparent 58%)}
@@ -1680,6 +1724,9 @@ body.qm-lock{overflow:hidden}
           </a>
         </div>
       </div>
+      <div class="rcar" id="reviewCarousel" role="region" aria-roledescription="carousel" aria-label="실출고 후기">
+        <div class="rcar-view">
+          <div class="rcar-track" id="reviewTrack">
       <article class="rfeat" aria-labelledby="rfeat-gle">
         <div class="rfeat-g">
           <figure class="rfeat-main">
@@ -1805,6 +1852,10 @@ body.qm-lock{overflow:hidden}
           </div>
         </div>
       </article>
+          </div>
+        </div>
+        <nav class="pager rcar-pager" id="reviewPager" aria-label="실출고 후기 페이지" hidden></nav>
+      </div>
       <div class="vids vids-4">
         <a class="vid" href="https://youtube.com/shorts/QwZDgpJH0Xo" target="_blank" rel="noopener">
           <div class="poster">
@@ -2170,6 +2221,240 @@ body.qm-lock{overflow:hidden}
   }
   ["pointerdown","mouseenter","focusin","touchstart"].forEach(function(ev){ if (rail) rail.addEventListener(ev, stopAuto, { passive:true }); });
   window.addEventListener("resize", function(){ buildDots(); syncRail(); });
+
+  /* ---------- review carousel (실출고 후기 분할·자동 슬라이드) ---------- */
+  (function(){
+    var root = document.getElementById("reviewCarousel");
+    var view = root ? root.querySelector(".rcar-view") : null;
+    var track = document.getElementById("reviewTrack");
+    var pagerEl = document.getElementById("reviewPager");
+    if (!root || !view || !track) return;
+
+    var rcards = [].slice.call(track.querySelectorAll(".rfeat"));
+    if (!rcards.length) return;
+
+    var AUTO_MS = 4500;
+    var perPage = 0, pages = 0, idx = 0, timer = null, moving = false, moveSeq = 0;
+    var hover = false, focusIn = false, touching = false, paused = false, inView = true, clonePage = null;
+    var pagerButtons = [];
+    var RPREV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+    var RNEXT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+
+    function perPageNow(){ return window.matchMedia("(max-width: 860px)").matches ? 2 : 3; }
+
+    function stripClone(node){
+      [].slice.call(node.querySelectorAll("[id]")).forEach(function(el){ el.removeAttribute("id"); });
+      [].slice.call(node.querySelectorAll("[aria-labelledby]")).forEach(function(el){ el.removeAttribute("aria-labelledby"); });
+      [].slice.call(node.querySelectorAll("a,button,[tabindex]")).forEach(function(el){ el.setAttribute("tabindex","-1"); });
+      node.setAttribute("aria-hidden","true");
+      node.setAttribute("inert","");
+      return node;
+    }
+
+    function setTransform(pos, animate){
+      if (animate === false){
+        track.style.transition = "none";
+        track.style.transform = "translate3d(" + (-pos*100) + "%,0,0)";
+        void track.offsetWidth;
+        track.style.transition = "";
+      } else {
+        track.style.transition = "";
+        track.style.transform = "translate3d(" + (-pos*100) + "%,0,0)";
+      }
+    }
+
+    function updatePager(){
+      if (pagerEl){
+        pagerButtons.forEach(function(b, i){
+          if (i === idx) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current");
+        });
+      }
+      [].slice.call(track.querySelectorAll(".rcar-page")).forEach(function(p, i){
+        if (p.classList.contains("rcar-clone")) return;
+        if (i === idx){ p.removeAttribute("inert"); p.removeAttribute("aria-hidden"); }
+        else { p.setAttribute("inert",""); p.setAttribute("aria-hidden","true"); }
+      });
+    }
+
+    function buildPager(){
+      if (!pagerEl) return;
+      pagerEl.innerHTML = ""; pagerButtons = [];
+      pagerEl.hidden = pages <= 1;
+      if (pages <= 1) return;
+      function nav(dir){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "pager-nav";
+        b.innerHTML = dir < 0 ? RPREV : RNEXT;
+        b.setAttribute("aria-label", dir < 0 ? "이전 후기 페이지" : "다음 후기 페이지");
+        b.addEventListener("click", function(){ if (dir < 0) prev(); else next(); });
+        pagerEl.appendChild(b);
+      }
+      nav(-1);
+      for (var i = 0; i < pages; i++){
+        (function(n){
+          var b = document.createElement("button");
+          b.type = "button"; b.className = "pager-num"; b.textContent = String(n+1);
+          b.setAttribute("aria-label", (n+1) + "페이지");
+          b.addEventListener("click", function(){ jump(n); });
+          pagerEl.appendChild(b); pagerButtons.push(b);
+        })(i);
+      }
+      nav(1);
+    }
+
+    function build(){
+      perPage = perPageNow();
+      moveSeq++; moving = false;
+      var oldPages = [].slice.call(track.querySelectorAll(".rcar-page"));
+      rcards.forEach(function(c){ track.appendChild(c); });
+      oldPages.forEach(function(p){ p.remove(); });
+      pages = Math.max(1, Math.ceil(rcards.length / perPage));
+      for (var i = 0; i < pages; i++){
+        var pg = document.createElement("div");
+        pg.className = "rcar-page";
+        pg.setAttribute("role","group");
+        pg.setAttribute("aria-roledescription","slide");
+        pg.setAttribute("aria-label", (i+1) + " / " + pages);
+        for (var j = i*perPage; j < Math.min(rcards.length, (i+1)*perPage); j++) pg.appendChild(rcards[j]);
+        track.appendChild(pg);
+      }
+      clonePage = null;
+      if (pages > 1){
+        var first = track.querySelector(".rcar-page");
+        clonePage = stripClone(first.cloneNode(true));
+        clonePage.classList.add("rcar-clone");
+        clonePage.removeAttribute("aria-label");
+        track.appendChild(clonePage);
+      }
+      if (idx >= pages) idx = 0;
+      root.classList.add("is-init");
+      buildPager();
+      setTransform(idx, false);
+      updatePager();
+    }
+
+    function startTimer(){
+      if (timer || pages <= 1 || reduce || paused || !inView) return;
+      timer = setInterval(advance, AUTO_MS);
+    }
+    function stopTimer(){ if (timer){ clearInterval(timer); timer = null; } }
+    function restartAuto(){ stopTimer(); startTimer(); }
+    function syncPaused(){
+      paused = hover || focusIn || touching;
+      if (paused) stopTimer(); else restartAuto();
+    }
+
+    function wrapToClone(){
+      moving = true;
+      var token = ++moveSeq;
+      idx = 0;
+      updatePager();
+      setTransform(pages, true);
+      var done = false, fallback = null, onEnd = null;
+      function fin(){
+        if (done) return; done = true;
+        track.removeEventListener("transitionend", onEnd);
+        clearTimeout(fallback);
+        if (token !== moveSeq) return;
+        setTransform(0, false);
+        moving = false;
+      }
+      onEnd = function(e){ if (e.target === track && e.propertyName === "transform") fin(); };
+      track.addEventListener("transitionend", onEnd);
+      fallback = setTimeout(fin, 800);
+    }
+
+    function advance(){
+      if (pages <= 1 || paused || !inView || document.hidden || moving) return;
+      if (idx === pages - 1 && clonePage){ wrapToClone(); return; }
+      idx = (idx + 1) % pages;
+      setTransform(idx, true);
+      updatePager();
+    }
+    function next(){
+      if (pages <= 1 || moving) return;
+      restartAuto();
+      if (idx === pages - 1 && clonePage){ wrapToClone(); return; }
+      idx = (idx + 1) % pages;
+      setTransform(idx, true);
+      updatePager();
+    }
+    function prev(){
+      if (pages <= 1 || moving) return;
+      restartAuto();
+      idx = (idx - 1 + pages) % pages;
+      setTransform(idx, true);
+      updatePager();
+    }
+    function jump(n){
+      if (pages <= 1 || moving || n === idx) return;
+      restartAuto();
+      idx = n;
+      setTransform(idx, true);
+      updatePager();
+    }
+
+    /* hover · keyboard focus: pause auto slide */
+    view.addEventListener("mouseenter", function(){ hover = true; syncPaused(); });
+    view.addEventListener("mouseleave", function(){ hover = false; syncPaused(); });
+    view.addEventListener("focusin", function(){ focusIn = true; syncPaused(); });
+    view.addEventListener("focusout", function(e){ if (!view.contains(e.relatedTarget)){ focusIn = false; syncPaused(); } });
+
+    /* touch: pause while touching, horizontal swipe moves page */
+    var tActive = false, tX = 0, tY = 0, tDX = 0, tAxis = null;
+    view.addEventListener("touchstart", function(e){
+      if (e.touches.length !== 1) return;
+      tActive = true; tAxis = null; tDX = 0;
+      tX = e.touches[0].clientX; tY = e.touches[0].clientY;
+      touching = true; syncPaused();
+    }, { passive:true });
+    view.addEventListener("touchmove", function(e){
+      if (!tActive || e.touches.length !== 1) return;
+      var dx = e.touches[0].clientX - tX, dy = e.touches[0].clientY - tY;
+      if (tAxis === null){
+        if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+        tAxis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+      }
+      if (tAxis === "x") tDX = dx;
+    }, { passive:true });
+    function endTouch(swipe){
+      if (!tActive) return;
+      tActive = false;
+      var dx = tDX; tDX = 0; tAxis = null;
+      touching = false;
+      if (swipe && dx <= -40) next();
+      else if (swipe && dx >= 40) prev();
+      syncPaused();
+    }
+    view.addEventListener("touchend", function(){ endTouch(true); }, { passive:true });
+    view.addEventListener("touchcancel", function(){ endTouch(false); }, { passive:true });
+
+    /* auto slide only while the section is on screen */
+    if ("IntersectionObserver" in window){
+      new IntersectionObserver(function(entries){
+        inView = entries[0].isIntersecting;
+        if (inView) startTimer(); else stopTimer();
+      }, { threshold: 0.15 }).observe(root);
+    }
+    document.addEventListener("visibilitychange", function(){
+      if (document.hidden) stopTimer(); else if (!paused && inView) startTimer();
+    });
+
+    var rzT = null;
+    window.addEventListener("resize", function(){
+      clearTimeout(rzT);
+      rzT = setTimeout(function(){
+        if (perPageNow() !== perPage){
+          idx = 0;
+          build();
+          restartAuto();
+        }
+      }, 150);
+    });
+
+    build();
+    startTimer();
+  })();
 
   /* ---------- cars ---------- */
   /* data-r / data-l = [무보증 48개월, 무보증 60개월] 두 값만 갖는다.
