@@ -3,6 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google tag (gtag.js) · GA4 방문자 통계 (화면에 표시하는 내용 없음) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-636EBKYKBK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-636EBKYKBK');
+  window.cdTrack = function(name, params){
+    try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch(e){}
+  };
+</script>
 <title>차드림 장기렌트·리스 | 즉시출고 1,355대 월 납입금 비교</title>
 <meta name="description" content="신차 장기렌트·법인·개인 리스. 2026-12-15 기준 즉시출고 1,355대 재고와 차종별 월 납입금을 한 화면에서 비교하고, 1분 비대면 견적으로 최저가를 확인하세요. 주식회사 차드림.">
 <meta name="keywords" content="장기렌트, 신차리스, 즉시출고, 법인리스, 개인리스, 아반떼 렌트, 그랜저 렌트, 카니발 렌트, 차드림">
@@ -2836,7 +2847,8 @@ body.qm-lock{overflow:hidden}
   }
   function currentMode(){ return pressed("#qmMode", "장기렌트"); }
 
-  function open(carName){
+  function open(carName, src){
+    try { if (window.cdTrack) cdTrack("quote_open", { car: carName || "미선택", trigger: src || "cta" }); } catch(e){}
     lastFocus = document.activeElement;
     done.classList.remove("on");
     form.classList.remove("off");
@@ -2885,7 +2897,7 @@ body.qm-lock{overflow:hidden}
     ev.preventDefault();
     var host = a.closest(".car") || a.closest(".deal");
     var h3 = host ? host.querySelector("h3") : null;
-    open(h3 ? h3.textContent.trim() : "");
+    open(h3 ? h3.textContent.trim() : "", "car_card");
   }, false);
 
   [].slice.call(qm.querySelectorAll("[data-qm-close]")).forEach(function(el){
@@ -2893,7 +2905,7 @@ body.qm-lock{overflow:hidden}
   });
   /* 하단 고정 바의 CTA → 자체 견적 모달 바로 열기 */
   [].slice.call(document.querySelectorAll("[data-qm-open]")).forEach(function(el){
-    el.addEventListener("click", function(){ open(""); });
+    el.addEventListener("click", function(){ open("", el.closest(".hlinks") ? "hero_button" : "sticky_bar"); });
   });
   modeBox.addEventListener("click", function(ev){
     var b = ev.target.closest ? ev.target.closest(".qm-opt") : null;
@@ -2948,6 +2960,7 @@ body.qm-lock{overflow:hidden}
     function afterSend(n, p, c, m){
       settled = true;
       clearTimeout(timer);
+      try { if (window.cdTrack) cdTrack("generate_lead", { form: "quote_modal", mode: m, car: c }); } catch(e){}
       document.getElementById("qmWho").innerHTML = "<b>" + c + "</b> · " + m + " · 보증금 0원<br>" + n + " · " + p;
       form.classList.add("off");
       done.classList.add("on");
@@ -3067,6 +3080,7 @@ body.qm-lock{overflow:hidden}
     function ok(n, p, c, m){
       settled = true;
       clearTimeout(timer);
+      try { if (window.cdTrack) cdTrack("generate_lead", { form: "quick_panel", mode: m, car: c }); } catch(e){}
       who.innerHTML = "<b>" + esc(c) + "</b> · " + esc(m) + " · " + esc(condNow) + "<br>" + esc(n) + " · " + esc(p);
       form.style.display = "none";
       done.classList.add("on");
@@ -3111,6 +3125,33 @@ body.qm-lock{overflow:hidden}
   document.addEventListener("keydown", function(ev){
     if (ev.key === "Escape" && m.classList.contains("on")) close();
   });
+})();
+</script>
+<script>
+/* GA4 클릭 이벤트 — 카톡 상담·유튜브·인스타 버튼 (기존 동작에 영향 없게 방어) */
+(function(){
+  "use strict";
+  function loc(a){
+    if (a.closest(".hlinks")) return "hero";
+    if (a.closest("#stickyBar")) return "sticky_bar";
+    if (a.closest("#qs")) return "quick_panel";
+    if (a.closest("footer")) return "footer";
+    return "page";
+  }
+  document.addEventListener("click", function(ev){
+    try {
+      var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+      if (!a || !window.cdTrack) return;
+      var href = a.getAttribute("href") || "";
+      if (href.indexOf("pf.kakao.com") >= 0) {
+        cdTrack("kakao_click", { location: loc(a) });
+      } else if (href.indexOf("youtube.com") >= 0) {
+        cdTrack("channel_click", { channel: "youtube", location: loc(a) });
+      } else if (href.indexOf("instagram.com") >= 0) {
+        cdTrack("channel_click", { channel: "instagram", location: loc(a) });
+      }
+    } catch(e){}
+  }, true);
 })();
 </script>
 <script type="application/ld+json">
