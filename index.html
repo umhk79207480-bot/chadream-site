@@ -372,23 +372,25 @@ button{font-family:inherit;color:inherit}
 @media (max-width:560px){.tgrid{grid-template-columns:minmax(0,1fr);gap:8px}.tcard{padding:13px 14px}}
 
 /* reviews */
-.vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.vids{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
 .vids.vids-4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .sec-chan{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-@media (max-width:1120px){.vids.vids-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:860px){.vids{grid-template-columns:minmax(0,1fr)}}
-.vid{display:flex;flex-direction:column;overflow:hidden;border-radius:var(--r-lg);background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-1);transition:transform .2s,box-shadow .2s}
+@media (max-width:1020px){.vids{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:680px){.vids,.vids.vids-4{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
+.vid{display:flex;flex-direction:column;overflow:hidden;border-radius:var(--r-md);background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-1);transition:transform .2s,box-shadow .2s}
+.vid[hidden]{display:none}
 .vid:hover{transform:translateY(-3px);box-shadow:var(--shadow-3)}
 .poster{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:var(--bg-tint)}
 .poster img{width:100%;height:100%;object-fit:cover}
 .poster::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,15,24,.5),rgba(10,15,24,0) 54%)}
-.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.94);box-shadow:0 8px 22px rgba(10,15,24,.28);transition:transform .2s ease}
+.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.94);box-shadow:0 6px 16px rgba(10,15,24,.28);transition:transform .2s ease}
 .vid:hover .play{transform:translate(-50%,-50%) scale(1.07)}
-.play svg{width:16px;height:16px;margin-left:2px;fill:var(--accent)}
-.vid-tag{position:absolute;left:12px;bottom:11px;z-index:3;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.55)}
-.vid-body{padding:14px 16px 16px}
-.vid-body h3{font-size:14.5px;line-height:1.45;letter-spacing:-.025em}
-.vid-meta{margin-top:8px;display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ink-3)}
+.play svg{width:13px;height:13px;margin-left:2px;fill:var(--accent)}
+.vid-tag{position:absolute;left:9px;bottom:8px;z-index:3;font-size:9.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.55);max-width:calc(100% - 18px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vid-body{padding:10px 11px 12px}
+.vid-body h3{font-size:13px;line-height:1.4;letter-spacing:-.025em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vid-meta{margin-top:6px;display:flex;align-items:center;gap:5px;font-size:11px;color:var(--ink-3)}
+@media (max-width:680px){.vid-body{padding:8px 9px 10px}.vid-body h3{font-size:12px}.play{width:32px;height:32px}.play svg{width:11px;height:11px}}
 .vid-meta i{width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.7}
 
 /* real delivery photo (실출고 인증샷) */
@@ -2012,7 +2014,7 @@ body.qm-lock{overflow:hidden}
         </div>
         <nav class="pager rcar-pager" id="reviewPager" aria-label="실출고 후기 페이지" hidden></nav>
       </div>
-      <div class="vids">
+      <div class="vids" id="vidGrid">
         <a class="vid" href="https://youtu.be/svqrZteaxeg" target="_blank" rel="noopener">
           <div class="poster">
             <img src="assets/reviews/sorento-hev-longform-video.webp" alt="기아 쏘렌토 1.6 하이브리드 실출고 롱폼 - 화이트 바디·블랙휠·무보증 장기렌트 48개월 월 452,588원~" loading="lazy" width="800" height="500">
@@ -2135,6 +2137,7 @@ body.qm-lock{overflow:hidden}
           </div>
         </a>
       </div>
+      <nav class="pager" id="vidPager" aria-label="출고 영상 페이지" hidden></nav>
     </div>
   </section>
 
@@ -2454,6 +2457,43 @@ body.qm-lock{overflow:hidden}
   }
   ["pointerdown","mouseenter","focusin","touchstart"].forEach(function(ev){ if (rail) rail.addEventListener(ev, stopAuto, { passive:true }); });
   window.addEventListener("resize", function(){ buildDots(); syncRail(); });
+
+
+  /* ---------- video grid 12-split pagination (출고 영상 12분할) ---------- */
+  (function(){
+    var grid = document.getElementById("vidGrid");
+    var pager = document.getElementById("vidPager");
+    if (!grid || !pager) return;
+    var items = [].slice.call(grid.querySelectorAll(".vid"));
+    var PER = 12, page = 1;
+    var total = Math.max(1, Math.ceil(items.length / PER));
+    var PREV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+    var NEXT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+    function render(p, scroll){
+      page = Math.max(1, Math.min(total, p));
+      var s = (page - 1) * PER, e = s + PER;
+      items.forEach(function(el, i){ el.hidden = !(i >= s && i < e); });
+      pager.hidden = total <= 1;
+      if (total > 1){
+        var h = '<button type="button" class="pager-nav" data-vp="' + (page - 1) + '"' + (page === 1 ? ' disabled' : '') + ' aria-label="이전 영상 페이지">' + PREV + '</button>';
+        for (var i = 1; i <= total; i++){
+          h += '<button type="button" class="' + (i === page ? 'is-on' : '') + '" data-vp="' + i + '" aria-label="' + i + '페이지"' + (i === page ? ' aria-current="page"' : '') + '>' + i + '</button>';
+        }
+        h += '<button type="button" class="pager-nav" data-vp="' + (page + 1) + '"' + (page === total ? ' disabled' : '') + ' aria-label="다음 영상 페이지">' + NEXT + '</button>';
+        pager.innerHTML = h;
+      }
+      if (scroll){
+        var y = grid.getBoundingClientRect().top + window.scrollY - 90;
+        window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+      }
+    }
+    pager.addEventListener("click", function(e){
+      var b = e.target.closest("button[data-vp]");
+      if (!b || b.disabled) return;
+      render(Number(b.getAttribute("data-vp")), true);
+    });
+    render(1, false);
+  })();
 
   /* ---------- review carousel (실출고 후기 분할·자동 슬라이드) ---------- */
   (function(){
