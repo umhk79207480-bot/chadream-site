@@ -677,8 +677,90 @@ body.qm-lock{overflow:hidden}
 @media (max-width:900px){.pgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}}
 @media (max-width:560px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pcard{padding:13px 10px 11px;border-radius:13px}.pcard-logo{height:34px}.pcard-logo img{max-height:34px}.pcard-name{font-size:12px;letter-spacing:-.02em}}
 </style>
+<style id="ye-style">
+/* ===== 2026 연말할인 프로모션 (시안) ===== */
+.ye-ribbon{position:relative;display:block;overflow:hidden;color:#F6E3BC;text-decoration:none;background:linear-gradient(90deg,#170A11 0%,#4C0F22 20%,#911436 50%,#4C0F22 80%,#170A11 100%)}
+.ye-ribbon::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,rgba(228,176,74,0),rgba(243,208,138,.72) 50%,rgba(228,176,74,0));pointer-events:none}
+.ye-rb-in{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;height:36px;font-size:12.5px;font-weight:600;letter-spacing:-.012em;white-space:nowrap}
+.ye-rb-main{display:inline-flex;align-items:center;gap:9px;min-width:0}
+.ye-rb-sp{width:11px;height:11px;flex:none;color:#F3D08A;filter:drop-shadow(0 0 5px rgba(243,208,138,.55))}
+.ye-rb-b{font-weight:800;color:#FFF4DC}
+.ye-rb-strong{font-weight:800;color:#FFE1A0}
+.ye-rb-sep{width:1px;height:11px;flex:none;background:rgba(246,227,188,.34)}
+.ye-rb-go{position:absolute;right:0;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;letter-spacing:-.01em;color:#F3D08A;transition:color .16s}
+.ye-rb-go svg{width:11px;height:11px;flex:none;transition:transform .16s}
+.ye-ribbon:hover .ye-rb-go{color:#FFF6DE}
+.ye-ribbon:hover .ye-rb-go svg{transform:translateX(2px)}
+@media (max-width:1120px){.ye-rb-go{position:static;transform:none;margin-left:4px}}
+@media (max-width:560px){.ye-rb-in{height:30px;font-size:11px;gap:5px}.ye-rb-main{gap:5px}.ye-rb-sp{width:9px;height:9px}.ye-rb-go{gap:0;margin-left:1px}.ye-rb-go-t{display:none}.ye-rb-go svg{width:11px;height:11px}}
+
+.ye{padding:6px 0 clamp(20px,2.4vw,30px)}
+.ye-banner{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(16px,2vw,30px);border-radius:24px;border:1px solid rgba(228,176,74,.36);padding:clamp(26px,3vw,42px) clamp(24px,4vw,52px);color:#fff;background:radial-gradient(105% 150% at 92% -20%,rgba(228,176,74,.34) 0%,rgba(228,176,74,0) 54%),radial-gradient(70% 120% at -6% 116%,rgba(225,29,72,.34) 0%,rgba(225,29,72,0) 58%),linear-gradient(116deg,#080C16 0%,#101829 46%,#1A2540 100%);box-shadow:0 26px 54px rgba(10,14,24,.26),0 6px 16px rgba(10,14,24,.16)}
+.ye-banner::before{content:"";position:absolute;inset:8px;z-index:1;border-radius:17px;border:1px solid rgba(243,208,138,.17);pointer-events:none}
+.ye-banner::after{content:"";position:absolute;left:12%;right:12%;top:0;height:1px;z-index:1;background:linear-gradient(90deg,transparent,rgba(255,236,186,.8),transparent);pointer-events:none}
+.ye-lines{position:absolute;inset:0;z-index:0;pointer-events:none;background:repeating-linear-gradient(114deg,rgba(255,255,255,.035) 0 1px,transparent 1px 26px);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 52%,#000 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 52%,#000 100%)}
+.ye-mark{position:absolute;z-index:0;right:-30px;top:50%;transform:translateY(-50%);width:300px;height:300px;object-fit:contain;opacity:.10;filter:brightness(1.3) saturate(.9);pointer-events:none;user-select:none}
+.ye-main{position:relative;z-index:2;min-width:0}
+.ye-top{display:flex;align-items:center;flex-wrap:wrap;gap:7px 12px}
+.ye-badge{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px 0 10px;border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:.005em;color:#FBE7B8;background:linear-gradient(180deg,rgba(228,176,74,.24),rgba(228,176,74,.08));border:1px solid rgba(243,208,138,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.ye-badge svg{width:12px;height:12px;flex:none;color:#F7D98F;filter:drop-shadow(0 0 4px rgba(243,208,138,.5))}
+.ye-en{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.26em;color:rgba(243,208,138,.74);white-space:nowrap}
+.ye-title{margin:14px 0 0;display:flex;align-items:baseline;flex-wrap:wrap;gap:0 13px;font-size:clamp(30px,3.55vw,50px);font-weight:900;letter-spacing:-.045em;line-height:1.06;color:#fff}
+.ye-year{letter-spacing:-.015em;background:linear-gradient(180deg,#FFF3D2 0%,#F7D98F 36%,#E0AC4E 68%,#B48431 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#E9BE6C}
+.ye-offer{margin-top:11px;font-size:clamp(17px,1.75vw,25px);font-weight:700;letter-spacing:-.04em;line-height:1.28;color:rgba(255,255,255,.95)}
+.ye-amount{display:inline-block;font-weight:900;letter-spacing:-.055em;font-size:1.32em;line-height:1;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#FFF6DA 0%,#F9DE9A 38%,#E8B655 66%,#C08E35 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#F3D08A}
+.ye-perks{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.ye-perks li{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:-.015em;color:#F4E7C6;white-space:nowrap;background:rgba(255,255,255,.055);border:1px solid rgba(243,208,138,.25)}
+.ye-perks li::before{content:"";width:5px;height:5px;border-radius:50%;flex:none;background:linear-gradient(180deg,#FFE7A8,#D9A649);box-shadow:0 0 0 2px rgba(228,176,74,.16)}
+.ye-side{position:relative;z-index:2;display:flex;flex-direction:column;align-items:stretch;gap:9px;min-width:272px;padding-left:clamp(22px,2.8vw,40px)}
+.ye-side::before{content:"";position:absolute;left:0;top:-240px;bottom:-240px;width:1px;pointer-events:none;background:repeating-linear-gradient(180deg,rgba(243,208,138,.42) 0 5px,transparent 5px 11px);-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 38%,#000 62%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 38%,#000 62%,transparent 100%)}
+.ye-cta{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;height:56px;padding:0 26px;border:0;border-radius:14px;cursor:pointer;font-family:inherit;font-size:16px;font-weight:800;letter-spacing:-.03em;color:#1E1505;white-space:nowrap;background:linear-gradient(180deg,#FDEBBB 0%,#F2D084 36%,#E3B254 68%,#C8953A 100%);box-shadow:0 10px 24px rgba(0,0,0,.34),inset 0 2px 0 rgba(255,248,222,.55),inset 0 -2px 0 rgba(112,74,18,.28);transition:transform .16s ease,filter .16s ease,box-shadow .16s ease}
+.ye-cta:hover{transform:translateY(-1px);filter:brightness(1.05);box-shadow:0 14px 30px rgba(0,0,0,.38),inset 0 2px 0 rgba(255,248,222,.6),inset 0 -2px 0 rgba(112,74,18,.28)}
+.ye-cta:active{transform:translateY(1px)}
+.ye-cta svg{width:17px;height:17px;flex:none;transition:transform .18s}
+.ye-cta:hover svg{transform:translateX(3px)}
+.ye-cta-note{font-size:11.5px;font-weight:600;letter-spacing:-.012em;color:rgba(246,227,188,.62);text-align:center;white-space:nowrap}
+@media (max-width:720px){
+  .ye{padding:6px 0 18px}
+  .ye-banner{grid-template-columns:minmax(0,1fr);align-items:stretch;gap:14px;border-radius:20px;padding:20px 18px 17px}
+  .ye-banner::before{inset:6px;border-radius:15px}
+  .ye-mark{width:190px;height:190px;right:-58px;top:6px;transform:none;opacity:.085}
+  .ye-top{gap:6px 9px}
+  .ye-badge{height:25px;padding:0 10px 0 8px;font-size:10.5px;gap:5px}
+  .ye-badge svg{width:10px;height:10px}
+  .ye-en{font-size:9px;letter-spacing:.2em}
+  .ye-title{margin-top:10px;gap:0 9px;font-size:30px}
+  .ye-offer{margin-top:6px;font-size:17px;letter-spacing:-.035em}
+  .ye-perks{margin-top:11px;gap:5px}
+  .ye-perks li{height:26px;padding:0 9px;gap:4px;font-size:10.5px}
+  .ye-perks li::before{width:4px;height:4px}
+  .ye-side{min-width:0;gap:6px;padding-left:0}
+  .ye-side::before{display:none}
+  .ye-cta{height:48px;padding:0 18px;border-radius:12px;font-size:15px;gap:7px}
+  .ye-cta svg{width:15px;height:15px}
+  .ye-cta-note{font-size:10.5px}
+}
+@media (max-width:359px){
+  .ye-title{font-size:27px}
+  .ye-offer{font-size:15.5px}
+  .ye-perks li{font-size:10px;padding:0 7px}
+}
+</style>
 </head>
 <body>
+<a class="ye-ribbon" href="#yeBanner" aria-label="2026 연말할인 프로모션 배너 보기">
+  <span class="wrap ye-rb-in">
+    <span class="ye-rb-main">
+      <svg class="ye-rb-sp" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.8c.9 5.6 4.6 9.3 10.2 10.2C16.6 12.9 12.9 16.6 12 22.2 11.1 16.6 7.4 12.9 1.8 12 7.4 11.1 11.1 7.4 12 1.8z"/></svg>
+      <span class="ye-rb-b">2026 연말 한정 프로모션</span>
+      <span class="ye-rb-sep" aria-hidden="true"></span>
+      <span>차종별 최대 <strong class="ye-rb-strong">400만원</strong> 할인</span>
+    </span>
+    <span class="ye-rb-go"><span class="ye-rb-go-t">연말할인 보기</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </span>
+  </span>
+</a>
 <header class="hd" id="hd">
   <div class="wrap hd-in">
     <a class="brand" href="#top" aria-label="오늘부터내차 × 차드림">
@@ -754,6 +836,39 @@ body.qm-lock{overflow:hidden}
           </span>
           <span class="hl-tx"><b>1분 무료 견적 신청</b><span class="hl-sub">보증금 0원 맞춤 비교</span></span>
         </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2026 YEAR-END PROMO -->
+  <section class="ye" id="yeBanner" aria-labelledby="yeTitle">
+    <div class="wrap">
+      <div class="ye-banner">
+        <span class="ye-lines" aria-hidden="true"></span>
+        <img class="ye-mark" src="assets/cd-logo.png" alt="" width="300" height="300" loading="lazy" decoding="async" aria-hidden="true">
+        <div class="ye-main">
+          <div class="ye-top">
+            <span class="ye-badge">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.8c.9 5.6 4.6 9.3 10.2 10.2C16.6 12.9 12.9 16.6 12 22.2 11.1 16.6 7.4 12.9 1.8 12 7.4 11.1 11.1 7.4 12 1.8z"/></svg>
+              2026 연말 한정 프로모션
+            </span>
+            <span class="ye-en" aria-hidden="true">YEAR-END SPECIAL</span>
+          </div>
+          <h2 class="ye-title" id="yeTitle"><span class="ye-year">2026</span> 연말할인</h2>
+          <p class="ye-offer">차종별 최대 <strong class="ye-amount">400만원</strong> 할인</p>
+          <ul class="ye-perks">
+            <li>무보증 0원</li>
+            <li>즉시출고 가능</li>
+            <li>20개 금융사 비교 견적</li>
+          </ul>
+        </div>
+        <div class="ye-side">
+          <button class="ye-cta" type="button" data-ye-cta data-qm-open data-qm-src="year_end_banner" data-qm-note="[2026 연말할인] 차종별 최대 400만원 할인 프로모션 상담 신청">
+            <span>연말할인 상담 신청</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+          </button>
+          <p class="ye-cta-note">상담·견적 무료 · 1분이면 충분합니다</p>
+        </div>
       </div>
     </div>
   </section>
@@ -2141,6 +2256,17 @@ body.qm-lock{overflow:hidden}
         <nav class="pager rcar-pager" id="reviewPager" aria-label="실출고 후기 페이지" hidden></nav>
       </div>
       <div class="vids" id="vidGrid">
+        <a class="vid" href="https://youtube.com/shorts/3nCiauADoV0" target="_blank" rel="noopener">
+          <div class="poster">
+            <img src="assets/reviews/yearend-2026-shorts-video.webp" alt="2026 연말할인 차종별 최대 400만원 할인 정보성 쇼츠 - 12월 재고 정리 이유·무보증 0원·20개 금융사 비교·즉시출고 팁" loading="lazy" width="800" height="500">
+            <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l12 7-12 7z"/></svg></span>
+            <span class="vid-tag">Year-end special · 2026 연말할인</span>
+          </div>
+          <div class="vid-body">
+            <h3>2026 연말할인 · 차종별 최대 400만원 할인, 33초 정리</h3>
+            <p class="vid-meta">오늘부터내차 <i></i> 유튜브 쇼츠</p>
+          </div>
+        </a>
         <a class="vid" href="https://youtube.com/shorts/tmCPRJegbZQ" target="_blank" rel="noopener">
           <div class="poster">
             <img src="assets/reviews/911-4gts-shorts-video.webp" alt="포르쉐 911 카레라 4 GTS 카브리올레 신차 출고 쇼츠 - 541마력·610Nm·0→100 3.1초·차량가 2억 6,660만원부터" loading="lazy" width="800" height="500">
@@ -3007,6 +3133,11 @@ body.qm-lock{overflow:hidden}
   var pvBox = document.getElementById("qmPv");
   var pvChk = document.getElementById("qmPvChk");
   var lastFocus = null;
+  /* 연말할인 배너 등 프로모션 CTA에서 열 때 모달 문구를 잠시 바꾸기 위한 기본값 */
+  var qmEye = qm.querySelector(".qm-eyebrow");
+  var qmTitle = document.getElementById("qmTitle");
+  var qmSub = qm.querySelector(".qm-sub");
+  var qmDef = { eye: qmEye ? qmEye.textContent : "", title: qmTitle ? qmTitle.textContent : "", sub: qmSub ? qmSub.textContent : "" };
   if (pvChk) pvChk.addEventListener("change", function(){ if (pvChk.checked) pvBox.classList.remove("bad"); });
 
   function pressed(sel, fallback){
@@ -3021,12 +3152,16 @@ body.qm-lock{overflow:hidden}
   }
   function currentMode(){ return pressed("#qmMode", "장기렌트"); }
 
-  function open(carName, src){
+  function open(carName, src, promo){
     try { if (window.cdTrack) cdTrack("quote_open", { car: carName || "미선택", trigger: src || "cta" }); } catch(e){}
     lastFocus = document.activeElement;
     done.classList.remove("on");
     form.classList.remove("off");
     errEl.classList.remove("on");
+    var promoNote = promo || "";
+    if (qmEye) qmEye.textContent = promoNote ? "Year-end special" : qmDef.eye;
+    if (qmTitle) qmTitle.textContent = promoNote ? "2026 연말할인 상담 신청" : qmDef.title;
+    if (qmSub) qmSub.textContent = promoNote ? "차종별 최대 400만원 할인 프로모션입니다. 연락처와 희망 차종을 남겨주시면 연말 할인 조건으로 다시 연락드립니다." : qmDef.sub;
     send.disabled = false;
     sendTxt.textContent = "견적 신청하기";
     [inName, inPhone, inCar].forEach(function(el){ el.classList.remove("bad"); });
@@ -3049,8 +3184,9 @@ body.qm-lock{overflow:hidden}
         firstChk.checked = true;
       }
     }
-    var noteNow = inNote.value.trim();
-    if (!noteNow || noteNow.indexOf("희망 조건:") === 0) inNote.value = "희망 조건: " + chosen;
+    var noteNow = inNote.value.replace(/^\[2026 연말할인\][^\n]*\n?/, "").trim();
+    if (!noteNow || noteNow.indexOf("희망 조건:") === 0) noteNow = "희망 조건: " + chosen;
+    inNote.value = promoNote ? (promoNote + "\n" + noteNow) : noteNow;
     sumCar.textContent = inCar.value.trim() || "선택 안 함";
     qm.classList.add("on");
     document.body.classList.add("qm-lock");
@@ -3079,7 +3215,7 @@ body.qm-lock{overflow:hidden}
   });
   /* 하단 고정 바의 CTA → 자체 견적 모달 바로 열기 */
   [].slice.call(document.querySelectorAll("[data-qm-open]")).forEach(function(el){
-    el.addEventListener("click", function(){ open("", el.closest(".hlinks") ? "hero_button" : "sticky_bar"); });
+    el.addEventListener("click", function(){ open("", el.getAttribute("data-qm-src") || (el.closest(".hlinks") ? "hero_button" : "sticky_bar"), el.getAttribute("data-qm-note") || ""); });
   });
   modeBox.addEventListener("click", function(ev){
     var b = ev.target.closest ? ev.target.closest(".qm-opt") : null;
