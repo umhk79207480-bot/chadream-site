@@ -791,6 +791,157 @@ body.qm-lock{overflow:hidden}
   .cmp-cta .btn{width:100%}
 }
 </style>
+
+<style id="xmas-popup-style">
+/* 🎄 2026 크리스마스 팝업 — xmas-popup-preview/xmas-popup.css */
+/* ===== 2026 크리스마스 팝업 v2 — 따뜻하고 친근한 톤 (2026-12-25 23:59:59 KST까지만 자동 노출) ===== */
+/* 부드러운 웹폰트: 영문 필기체 Great Vibes · 둥근 제목/버튼 Jua · 고운 본문 Gowun Dodum */
+@import url('https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Great+Vibes&family=Jua&display=swap');
+
+.xm{--xm-script:"Great Vibes","Playfair Display",cursive;--xm-round:"Jua","Gowun Dodum","Apple SD Gothic Neo",sans-serif;--xm-soft:"Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;transition:opacity .24s ease}
+.xm[hidden]{display:none}
+.xm.on{opacity:1}
+.xm-bd{position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 40%,rgba(26,18,26,.62) 0%,rgba(9,8,16,.82) 100%);-webkit-backdrop-filter:blur(5px) saturate(.92);backdrop-filter:blur(5px) saturate(.92)}
+.xm-card{position:relative;width:min(456px,100%);max-height:calc(100dvh - 32px);overflow-y:auto;overflow-x:hidden;border-radius:28px;padding:36px 30px 18px;color:#fff;text-align:center;outline:none;
+  background:
+    radial-gradient(125% 82% at 50% -10%,rgba(255,190,118,.38) 0%,rgba(255,190,118,0) 58%),
+    radial-gradient(76% 54% at 0% 104%,rgba(244,110,110,.24) 0%,rgba(244,110,110,0) 62%),
+    radial-gradient(62% 46% at 100% 100%,rgba(255,190,130,.15) 0%,rgba(255,190,130,0) 64%),
+    linear-gradient(158deg,#0B1022 0%,#171C33 46%,#2B2039 100%);
+  border:1px solid rgba(255,210,142,.5);
+  box-shadow:0 34px 80px rgba(0,0,0,.6),0 10px 26px rgba(0,0,0,.36),0 0 46px rgba(255,170,92,.12),inset 0 1px 0 rgba(255,244,214,.24);
+  scrollbar-width:thin}
+.xm.on .xm-card{animation:xm-pop .38s cubic-bezier(.2,.9,.25,1) both}
+.xm-card::before{content:"";position:absolute;inset:7px;z-index:0;border-radius:22px;border:1px solid rgba(255,222,164,.18);pointer-events:none}
+.xm-card::after{content:"";position:absolute;left:12%;right:12%;top:0;height:1px;z-index:0;background:linear-gradient(90deg,transparent,rgba(255,236,190,.88),transparent);pointer-events:none}
+.xm-card>*:not(.xm-snow):not(.xm-x):not(.xm-tw){position:relative;z-index:1}
+
+/* 눈송이 + 반짝이 */
+.xm-snow{position:absolute;inset:0;z-index:0;overflow:hidden;border-radius:inherit;pointer-events:none}
+.xm-snow i{position:absolute;top:-14px;display:block;border-radius:50%;background:radial-gradient(circle,#FFFFFF 0%,rgba(255,246,228,.9) 55%,rgba(255,246,228,0) 100%);box-shadow:0 0 7px rgba(255,236,196,.6);animation-name:xm-fall;animation-timing-function:linear;animation-iteration-count:infinite;will-change:transform}
+.xm-snow i.sp{border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23FFE9BC' d='M12 0c.7 7 5 11.3 12 12-7 .7-11.3 5-12 12-.7-7-5-11.3-12-12 7-.7 11.3-5 12-12z'/%3E%3C/svg%3E") center/contain no-repeat;box-shadow:none}
+@keyframes xm-fall{
+  0%{transform:translate3d(0,-16px,0) rotate(0deg)}
+  33%{transform:translate3d(var(--xm-drift,0px),190px,0) rotate(60deg)}
+  66%{transform:translate3d(calc(var(--xm-drift,0px) * -.6),410px,0) rotate(120deg)}
+  100%{transform:translate3d(0,640px,0) rotate(180deg)}
+}
+@keyframes xm-pop{0%{opacity:0;transform:translateY(14px) scale(.96)}100%{opacity:1;transform:none}}
+
+/* 카드 안 반짝이는 작은 별들 */
+.xm-tw{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;border-radius:inherit}
+.xm-tw i{position:absolute;display:block;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23FFE7B0' d='M12 0c.7 7 5 11.3 12 12-7 .7-11.3 5-12 12-.7-7-5-11.3-12-12 7-.7 11.3-5 12-12z'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 0 4px rgba(255,214,140,.7));opacity:.2;animation:xm-twinkle 3.6s ease-in-out infinite}
+.xm-tw i:nth-child(1){left:11%;top:9%;width:11px;height:11px;animation-delay:-.4s}
+.xm-tw i:nth-child(2){right:13%;top:20%;width:8px;height:8px;animation-delay:-1.7s}
+.xm-tw i:nth-child(3){left:7%;top:44%;width:9px;height:9px;animation-delay:-2.6s}
+.xm-tw i:nth-child(4){right:8%;top:57%;width:7px;height:7px;animation-delay:-1.1s}
+.xm-tw i:nth-child(5){left:15%;bottom:12%;width:8px;height:8px;animation-delay:-3s}
+.xm-tw i:nth-child(6){right:16%;bottom:8%;width:10px;height:10px;animation-delay:-2.1s}
+@keyframes xm-twinkle{0%,100%{opacity:.16;transform:scale(.78) rotate(0deg)}50%{opacity:.92;transform:scale(1.12) rotate(18deg)}}
+
+/* 닫기 버튼 */
+.xm-x{position:absolute;top:14px;right:14px;z-index:5;appearance:none;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;border-radius:50%;cursor:pointer;color:#FFE2AE;background:rgba(255,255,255,.06);border:1px solid rgba(255,220,160,.34);transition:background .16s ease,color .16s ease,transform .16s ease}
+.xm-x:hover{background:rgba(255,214,150,.18);color:#FFF6DE;transform:rotate(90deg)}
+.xm-x svg{width:14px;height:14px;display:block}
+
+/* 메달리온 + 트리 */
+.xm-medal{position:relative;width:96px;height:96px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;border-radius:50%;
+  background:radial-gradient(circle at 50% 30%,rgba(255,238,196,.28) 0%,rgba(255,186,110,.09) 52%,rgba(11,15,28,.92) 78%),#0C1122;
+  border:1px solid rgba(255,216,152,.58);
+  box-shadow:0 0 0 6px rgba(255,190,110,.08),0 0 36px rgba(255,178,96,.36),inset 0 1px 0 rgba(255,255,255,.16),inset 0 -10px 22px rgba(0,0,0,.32)}
+.xm-medal::before{content:"";position:absolute;inset:-18px;border-radius:50%;background:radial-gradient(circle,rgba(255,190,112,.3) 0%,rgba(255,190,112,0) 68%);pointer-events:none;animation:xm-glow 4.6s ease-in-out infinite}
+.xm-medal::after{content:"";position:absolute;inset:5px;border-radius:50%;border:1px dashed rgba(255,220,160,.26);pointer-events:none}
+.xm-medal svg{position:relative;z-index:1;width:58px;height:68px;display:block;overflow:visible}
+@keyframes xm-glow{0%,100%{opacity:.55}50%{opacity:1}}
+
+/* 배지 — 우아한 필기체 */
+.xm-badge{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin:0;padding:0 4px;font-family:var(--xm-script);font-size:32px;font-weight:400;line-height:1.12;letter-spacing:.005em;color:#FFE4AF;
+  text-shadow:0 0 18px rgba(255,196,112,.5),0 1px 0 rgba(0,0,0,.22)}
+.xm-badge svg{width:11px;height:11px;flex:none;margin-top:4px;color:#FFD88E;filter:drop-shadow(0 0 4px rgba(255,214,140,.65))}
+
+/* 제목 — 둥글고 다정한 Jua */
+.xm-title{margin:6px 0 0;font-family:var(--xm-round);font-size:clamp(34px,8vw,42px);font-weight:400;letter-spacing:-.005em;line-height:1.14;
+  background:linear-gradient(180deg,#FFF9E8 0%,#FFE2A6 42%,#F3BE64 74%,#CC9440 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#F7D98F;
+  filter:drop-shadow(0 2px 12px rgba(255,170,86,.24))}
+.xm-sub{margin:10px 0 0;font-family:var(--xm-soft);font-size:16.5px;font-weight:400;letter-spacing:-.01em;line-height:1.45;color:#FCF1DC}
+
+/* 구분선 */
+.xm-rule{display:flex;align-items:center;gap:10px;width:72%;margin:15px auto 13px}
+.xm-rule i{flex:1;height:1px;background:linear-gradient(90deg,rgba(255,214,150,0),rgba(255,214,150,.58))}
+.xm-rule i:last-child{background:linear-gradient(90deg,rgba(255,214,150,.58),rgba(255,214,150,0))}
+.xm-rule svg{width:11px;height:11px;flex:none;color:#FFD98F;filter:drop-shadow(0 0 5px rgba(255,214,140,.55))}
+
+/* 본문 — 고운돋움 Gowun Dodum */
+.xm-body{margin:0;font-family:var(--xm-soft);font-size:14.5px;font-weight:400;line-height:1.88;letter-spacing:-.01em;color:rgba(249,238,218,.92);word-break:keep-all}
+.xm-body b{font-family:var(--xm-round);font-weight:400;color:#FFD98F}
+.xm-body em{font-style:normal;color:#FFF3D6}
+
+/* 작은 선물 안내 한 줄 */
+.xm-gift{display:flex;align-items:center;justify-content:center;gap:7px;width:fit-content;max-width:100%;margin:15px auto 0;padding:8px 15px;border-radius:16px;
+  font-family:var(--xm-soft);font-size:12.5px;font-weight:400;line-height:1.45;letter-spacing:-.01em;color:#FFEBC6;word-break:keep-all;
+  background:linear-gradient(180deg,rgba(255,188,112,.17),rgba(255,188,112,.06));border:1px solid rgba(255,208,144,.32);box-shadow:inset 0 1px 0 rgba(255,244,214,.12)}
+.xm-gift svg{width:14px;height:14px;flex:none;color:#FFC97A;filter:drop-shadow(0 0 4px rgba(255,200,120,.4))}
+.xm-gift b{font-family:var(--xm-round);font-weight:400;font-size:13.5px;letter-spacing:0;color:#FFDC94;white-space:nowrap}
+
+/* CTA — 둥근 Jua 버튼 */
+.xm-cta{appearance:none;display:flex;align-items:center;justify-content:center;gap:9px;width:100%;height:54px;margin:18px 0 0;padding:0 20px;border:0;border-radius:16px;cursor:pointer;font-family:var(--xm-round);font-size:17px;font-weight:400;letter-spacing:-.005em;color:#3A2408;white-space:nowrap;
+  background:linear-gradient(180deg,#FFF0C8 0%,#FBD88E 36%,#F1BA5E 68%,#D99A45 100%);
+  box-shadow:0 14px 28px rgba(0,0,0,.4),0 0 0 4px rgba(255,190,110,.09),inset 0 2px 0 rgba(255,250,228,.65),inset 0 -2px 0 rgba(120,78,20,.26);
+  transition:transform .16s ease,filter .16s ease,box-shadow .16s ease}
+.xm-cta:hover{transform:translateY(-1px);filter:brightness(1.05);box-shadow:0 17px 34px rgba(0,0,0,.44),0 0 0 4px rgba(255,190,110,.12),inset 0 2px 0 rgba(255,250,228,.7),inset 0 -2px 0 rgba(120,78,20,.26)}
+.xm-cta:active{transform:translateY(1px)}
+.xm-cta svg{width:17px;height:17px;flex:none;transition:transform .18s ease}
+.xm-cta:hover svg{transform:translateX(3px)}
+.xm-note{margin:10px 0 0;font-family:var(--xm-soft);font-size:12px;font-weight:400;letter-spacing:-.005em;color:rgba(250,234,200,.7)}
+
+/* 하단 */
+.xm-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,214,150,.16)}
+.xm-today{display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-family:var(--xm-soft);font-size:12px;font-weight:400;letter-spacing:-.005em;color:rgba(246,234,214,.8);user-select:none}
+.xm-today input{appearance:none;-webkit-appearance:none;flex:none;width:15px;height:15px;margin:0;border-radius:4px;border:1px solid rgba(255,214,150,.58);background:rgba(255,255,255,.05);cursor:pointer;transition:background .14s ease,border-color .14s ease}
+.xm-today input:checked{background:#F1BA5E url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233A2408' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12.5l5 5L20 6.5'/%3E%3C/svg%3E") center/11px 11px no-repeat;border-color:#F1BA5E}
+.xm-mark{display:inline-flex;align-items:center;gap:6px;font-family:var(--xm-soft);font-size:10.5px;font-weight:400;letter-spacing:.02em;color:rgba(255,214,150,.55);white-space:nowrap}
+.xm-mark img{width:18px;height:18px;object-fit:contain;opacity:.74}
+
+body.xm-lock{overflow:hidden}
+
+@media (max-width:560px){
+  .xm{padding:14px}
+  .xm-card{width:100%;padding:28px 20px 16px;border-radius:24px}
+  .xm-card::before{inset:5px;border-radius:19px}
+  .xm-x{top:11px;right:11px;width:32px;height:32px}
+  .xm-medal{width:82px;height:82px;margin-bottom:10px}
+  .xm-medal svg{width:50px;height:59px}
+  .xm-badge{font-size:27px;gap:7px}
+  .xm-badge svg{width:10px;height:10px}
+  .xm-title{margin-top:4px;font-size:33px}
+  .xm-sub{margin-top:8px;font-size:15px}
+  .xm-rule{margin:12px auto 11px;width:78%}
+  .xm-body{font-size:13.5px;line-height:1.82}
+  .xm-gift{margin-top:13px;padding:7px 12px;font-size:11.5px;gap:6px}
+  .xm-gift b{font-size:12.5px}
+  .xm-gift svg{width:13px;height:13px}
+  .xm-cta{height:52px;margin-top:16px;font-size:16px}
+  .xm-note{margin-top:9px;font-size:11.5px}
+  .xm-foot{margin-top:14px;padding-top:11px}
+}
+@media (max-width:360px){
+  .xm-card{padding:26px 16px 14px}
+  .xm-badge{font-size:25px}
+  .xm-title{font-size:29px}
+  .xm-body{font-size:12.5px}
+  .xm-gift{font-size:11px;padding:6px 10px}
+  .xm-gift b{font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  .xm{transition:none}
+  .xm.on .xm-card{animation:none}
+  .xm-medal::before,.xm-tw i{animation:none}
+  .xm-tw i{opacity:.55}
+  .xm-snow{display:none}
+  .xm-x:hover{transform:none}
+}
+</style>
 </head>
 <body>
 <a class="ye-ribbon" href="#yeBanner" aria-label="2026 연말할인 프로모션 배너 보기">
@@ -1946,6 +2097,9 @@ body.qm-lock{overflow:hidden}
         <button class="btn btn-primary btn-sm" type="button" data-qm-open data-qm-src="compare_table">카톡으로 비교표 받기
           <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
         </button>
+        <a class="btn btn-line btn-sm" href="/compare/">인기 3종 총비용 비교
+          <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+        </a>
       </div>
     </div>
   </section>
@@ -2902,6 +3056,87 @@ body.qm-lock{overflow:hidden}
   </div>
 </aside>
 
+
+<!-- 🎄 2026 크리스마스 팝업 — xmas-popup-preview/xmas-popup.html -->
+<!-- 🎄 2026 크리스마스 팝업 v2 (2026-12-25 23:59:59 KST까지만 자동 노출 · 그 뒤엔 자동으로 안 뜸) -->
+<div class="xm" id="xmasPopup" role="dialog" aria-modal="true" aria-labelledby="xmTitle" aria-describedby="xmBody" hidden>
+  <div class="xm-bd" data-xm-close></div>
+  <div class="xm-card" tabindex="-1">
+    <div class="xm-snow" aria-hidden="true"></div>
+    <div class="xm-tw" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <button class="xm-x" type="button" data-xm-close aria-label="크리스마스 팝업 닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+
+    <div class="xm-medal" aria-hidden="true">
+      <svg viewBox="0 0 120 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="xmGold" x1="60" y1="4" x2="60" y2="128" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#FFF5D8"/><stop offset=".38" stop-color="#FFDC98"/><stop offset=".7" stop-color="#EAB25A"/><stop offset="1" stop-color="#BD8A3A"/>
+          </linearGradient>
+          <linearGradient id="xmTreeFill" x1="60" y1="30" x2="60" y2="126" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#FFDC98" stop-opacity=".28"/><stop offset="1" stop-color="#EAB25A" stop-opacity=".06"/>
+          </linearGradient>
+          <radialGradient id="xmStarGlow" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#FFE7A8" stop-opacity=".78"/><stop offset="1" stop-color="#FFE7A8" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="60" cy="14" r="21" fill="url(#xmStarGlow)"/>
+        <path d="M60 3.5l2.9 7.4 7.9.5-6.1 5 1.9 7.7L60 20l-6.6 4.1 1.9-7.7-6.1-5 7.9-.5L60 3.5z" fill="url(#xmGold)"/>
+        <g stroke="url(#xmGold)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M60 29L84 57H36L60 29Z" fill="url(#xmTreeFill)"/>
+          <path d="M60 49L92 84H28L60 49Z" fill="url(#xmTreeFill)"/>
+          <path d="M60 71L100 113H20L60 71Z" fill="url(#xmTreeFill)"/>
+          <path d="M54 113v14h12v-14" fill="#B48431" fill-opacity=".35"/>
+        </g>
+        <circle cx="60" cy="46" r="2.6" fill="#FF8A9C"/>
+        <circle cx="47" cy="68" r="2.4" fill="#FFE7A8"/>
+        <circle cx="73" cy="68" r="2.4" fill="#FF8A9C"/>
+        <circle cx="39" cy="97" r="2.6" fill="#FFE7A8"/>
+        <circle cx="60" cy="90" r="2.8" fill="#FF8A9C"/>
+        <circle cx="81" cy="97" r="2.6" fill="#FFE7A8"/>
+        <circle cx="50" cy="107" r="2.2" fill="#FF8A9C"/>
+        <circle cx="70" cy="107" r="2.2" fill="#FFE7A8"/>
+        <g fill="#FFE7A8">
+          <circle cx="17" cy="30" r="1.2"/><circle cx="103" cy="24" r="1.2"/><circle cx="13" cy="64" r="1"/><circle cx="107" cy="60" r="1"/><circle cx="34" cy="16" r=".9"/><circle cx="88" cy="40" r=".9"/>
+        </g>
+      </svg>
+    </div>
+
+    <p class="xm-badge">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.8c.9 5.6 4.6 9.3 10.2 10.2C16.6 12.9 12.9 16.6 12 22.2 11.1 16.6 7.4 12.9 1.8 12 7.4 11.1 11.1 7.4 12 1.8z"/></svg>
+      <span>Merry Christmas</span>
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.8c.9 5.6 4.6 9.3 10.2 10.2C16.6 12.9 12.9 16.6 12 22.2 11.1 16.6 7.4 12.9 1.8 12 7.4 11.1 11.1 7.4 12 1.8z"/></svg>
+    </p>
+    <h2 class="xm-title" id="xmTitle">메리 크리스마스!</h2>
+    <p class="xm-sub">올 한 해도 정말 고마웠어요 ✨</p>
+
+    <div class="xm-rule" aria-hidden="true">
+      <i></i>
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.8c.9 5.6 4.6 9.3 10.2 10.2C16.6 12.9 12.9 16.6 12 22.2 11.1 16.6 7.4 12.9 1.8 12 7.4 11.1 11.1 7.4 12 1.8z"/></svg>
+      <i></i>
+    </div>
+
+    <p class="xm-body" id="xmBody">오늘부터내차 · 차드림과 함께해 주셔서<br>진심으로 따뜻했어요.<br>소중한 분들과 행복한 성탄절 보내세요 🎄</p>
+
+    <p class="xm-gift">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5h16v8.5H4z"/><path d="M3 7.5h18v4H3z"/><path d="M12 7.5V20"/><path d="M12 7.5c-1.2-2.8-4.6-3.4-5.2-1.2-.5 1.8 2.4 2.4 5.2 1.2zM12 7.5c1.2-2.8 4.6-3.4 5.2-1.2.5 1.8-2.4 2.4-5.2 1.2z"/></svg>
+      <span>연말 한정 <b>최대 400만원 할인</b>도 슬쩍 챙겨 가세요</span>
+    </p>
+
+    <button class="xm-cta" type="button" id="xmCta">
+      <span>연말 선물 보러 가기</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+    </button>
+    <p class="xm-note">12월 25일까지 · 카톡 상담 09:00~20:00</p>
+
+    <div class="xm-foot">
+      <label class="xm-today" for="xmToday"><input type="checkbox" id="xmToday"><span>오늘 하루 보지 않기</span></label>
+      <span class="xm-mark" aria-hidden="true"><img src="assets/cd-logo.png" alt="" width="18" height="18" loading="lazy" decoding="async">차드림</span>
+    </div>
+  </div>
+</div>
+
 <!-- 자체 견적 신청 (페이지 안에서 입력 → 구글 폼 응답으로 전송) -->
 <div class="qm" id="qm" role="dialog" aria-modal="true" aria-labelledby="qmTitle">
   <div class="qm-bd" data-qm-close></div>
@@ -3758,6 +3993,129 @@ body.qm-lock{overflow:hidden}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"AutoDealer","name":"주식회사 차드림","url":"https://chadream.co.kr/","description":"신차 장기렌트·법인·개인 리스. 즉시출고 재고와 월 납입금 비교, 1분 무료 견적.","areaServed":"KR","address":{"@type":"PostalAddress","streetAddress":"경기도 의정부시 문화로 10, C동 10층 1006호","addressLocality":"의정부시","addressRegion":"경기도","addressCountry":"KR"},"identifier":"462-81-03510","employee":{"@type":"Person","name":"정상훈","jobTitle":"대표자"}}
+</script>
+
+<script id="xmas-popup-js">
+/* 🎄 2026 크리스마스 팝업 — xmas-popup-preview/xmas-popup.js */
+/* ===== 2026 크리스마스 팝업 — 노출 제어 · 닫기 UX · 눈송이 ===== */
+(function(){
+  "use strict";
+  var root = document.getElementById("xmasPopup");
+  if (!root) return;
+  var card = root.querySelector(".xm-card");
+  var chk = document.getElementById("xmToday");
+  var cta = document.getElementById("xmCta");
+  var KEY = "cd_xmas_popup_hide_until";           /* "오늘 하루 보지 않기" 만료 시각(ms) */
+  var END = Date.parse("2026-12-25T23:59:59+09:00"); /* 자동 노출 종료: 2026-12-25 23:59:59 KST */
+  var isOpen = false;
+  var lastFocus = null;
+  var onKey = null;
+
+  /* 다음 날 00:00 KST 타임스탬프 — "오늘 하루"는 한국 시간 하루 기준 */
+  function kstTomorrow(){
+    var k = new Date(Date.now() + 9 * 3600 * 1000);
+    return Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate() + 1) - 9 * 3600 * 1000;
+  }
+  function hiddenToday(){
+    try {
+      var until = parseInt(localStorage.getItem(KEY) || "0", 10);
+      return until > Date.now();
+    } catch (e) { return false; }
+  }
+  function eligible(){
+    return Date.now() <= END && !hiddenToday();
+  }
+
+  /* 눈송이: 고정 시드로 매번 같은 배치 (CSS 애니메이션만으로 동작) */
+  function makeSnow(){
+    var box = root.querySelector(".xm-snow");
+    if (!box || box.childElementCount) return;
+    var seed = 20261225;
+    function rnd(){ seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }
+    var html = "";
+    for (var i = 0; i < 26; i++){
+      var left = (rnd() * 100).toFixed(1);
+      var spark = (i % 5 === 0);                       /* 다섯 개 중 하나는 네 갈래 작은 별(반짝이) */
+      var size = spark ? (5.5 + rnd() * 3.2).toFixed(1) : (1.8 + rnd() * 2.6).toFixed(1);
+      var dur = (6.5 + rnd() * 6).toFixed(1);
+      var delay = (-rnd() * dur).toFixed(1);
+      var op = spark ? (0.45 + rnd() * 0.4).toFixed(2) : (0.24 + rnd() * 0.46).toFixed(2);
+      var drift = ((rnd() * 2 - 1) * 30).toFixed(0);
+      html += '<i' + (spark ? ' class="sp"' : '') + ' style="left:' + left + '%;width:' + size + 'px;height:' + size + 'px;opacity:' + op + ';animation-duration:' + dur + 's;animation-delay:' + delay + 's;--xm-drift:' + drift + 'px"></i>';
+    }
+    box.innerHTML = html;
+  }
+
+  function focusables(){
+    return [].slice.call(card.querySelectorAll('button, input, a[href]')).filter(function(el){ return !el.disabled && el.offsetParent !== null; });
+  }
+  function onKeydown(ev){
+    if (!isOpen) return;
+    if (ev.key === "Escape"){
+      ev.preventDefault();
+      ev.stopPropagation();
+      close();
+      return;
+    }
+    if (ev.key === "Tab"){
+      var list = focusables();
+      if (!list.length) return;
+      var first = list[0], last = list[list.length - 1];
+      if (ev.shiftKey && (document.activeElement === first || document.activeElement === card)){ ev.preventDefault(); last.focus(); }
+      else if (!ev.shiftKey && document.activeElement === last){ ev.preventDefault(); first.focus(); }
+    }
+  }
+
+  function open(){
+    if (isOpen) return;
+    isOpen = true;
+    lastFocus = document.activeElement;
+    makeSnow();
+    root.hidden = false;
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ root.classList.add("on"); }); });
+    document.body.classList.add("xm-lock");
+    document.addEventListener("keydown", onKeydown, true);
+    try { if (window.cdTrack) cdTrack("xmas_popup_open", {}); } catch (e) {}
+    try { card.focus({ preventScroll: true }); } catch (e) {}
+  }
+
+  function close(){
+    if (!isOpen) return;
+    /* "오늘 하루 보지 않기"를 체크했다면 어떤 방법으로 닫아도 오늘은 다시 안 뜬다 */
+    var hide = !!(chk && chk.checked);
+    if (hide){
+      try { localStorage.setItem(KEY, String(kstTomorrow())); } catch (e) {}
+    }
+    isOpen = false;
+    root.classList.remove("on");
+    root.hidden = true;
+    document.body.classList.remove("xm-lock");
+    document.removeEventListener("keydown", onKeydown, true);
+    try { if (window.cdTrack) cdTrack("xmas_popup_close", { hidden_today: hide }); } catch (e) {}
+    if (lastFocus && lastFocus.focus){ try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+  }
+
+  /* 닫기: 우측 상단 ✕ · 바깥 배경 클릭 */
+  root.addEventListener("click", function(ev){
+    var t = ev.target && ev.target.closest ? ev.target.closest("[data-xm-close]") : null;
+    if (t) close();
+  });
+
+  /* CTA → 창 닫고 연말할인 배너(#yeBanner)로 이동 */
+  if (cta) cta.addEventListener("click", function(){
+    try { if (window.cdTrack) cdTrack("xmas_popup_click", { target: "yeBanner" }); } catch (e) {}
+    close();
+    var target = document.getElementById("yeBanner");
+    if (target && target.scrollIntoView) setTimeout(function(){ target.scrollIntoView({ behavior: "smooth", block: "start" }); }, 40);
+  });
+
+  function boot(){
+    if (!eligible()){ root.hidden = true; return; }
+    setTimeout(open, 420); /* 첫 화면이 뜬 뒤 여유 있게 올라오도록 */
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
 </script>
 </body>
 </html>

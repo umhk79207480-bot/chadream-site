@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>할부 vs 장기렌트 vs 오토리스 48개월 총비용 비교 | 차드림</title>
+<meta name="description" content="테슬라 모델 Y · 기아 쏘렌토 · 제네시스 G80의 할부 구매·장기렌트·오토리스 48개월 총비용을 같은 조건에서 비교한 예시 페이지입니다. 예시 조건·가정치를 포함합니다.">
+<meta name="theme-color" content="#141B2D">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/favicon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --font:Pretendard,"Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --bg:#FFFFFF;--bg-soft:#F6F8FB;--bg-tint:#EDF1F7;
+  --card:#FFFFFF;--ink:#141B2D;--ink-2:#4A5468;--ink-3:#8B93A5;
+  --line:#E7EAF0;--line-2:#F0F2F6;
+  --navy:#141B2D;--navy-2:#1F2A44;
+  --accent:#E11D48;--accent-d:#B3123E;--accent-soft:#FFF1F4;--accent-line:#FAD0DA;
+  --gold:#C9A24B;--gold-d:#9A7A2A;--gold-soft:#FBF7EC;--gold-line:#EADFC2;
+  --shadow-1:0 1px 2px rgba(16,24,40,.04),0 1px 3px rgba(16,24,40,.03);
+  --shadow-2:0 10px 30px rgba(16,24,40,.07),0 2px 6px rgba(16,24,40,.04);
+  --shadow-3:0 22px 48px rgba(16,24,40,.12),0 4px 10px rgba(16,24,40,.05);
+  --r-lg:20px;--wrap:1180px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.65;letter-spacing:-.012em;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4,p{margin:0}
+h1,h2,h3,h4{font-weight:800;letter-spacing:-.035em;line-height:1.24}
+button{font-family:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+::selection{background:var(--accent-soft);color:var(--accent-d)}
+.wrap{width:min(100% - 40px,var(--wrap));margin-inline:auto}
+@media (max-width:560px){.wrap{width:min(100% - 32px,var(--wrap))}}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);border:0}
+
+/* header */
+.hd{position:sticky;top:0;z-index:80;background:rgba(255,255,255,.94);backdrop-filter:saturate(160%) blur(14px);-webkit-backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid var(--line)}
+.hd-in{display:flex;align-items:center;gap:14px;height:64px}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.brand-mark{width:34px;height:34px;border-radius:10px;background:var(--navy);display:grid;place-items:center;flex:none;box-shadow:var(--shadow-1)}
+.brand-mark img{width:22px;height:22px;border-radius:5px}
+.brand-txt{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.brand-txt b{font-size:15px;font-weight:800;letter-spacing:-.03em;display:flex;align-items:center;gap:5px;white-space:nowrap}
+.brand-txt b i{font-style:normal;color:var(--accent);font-weight:700}
+.brand-txt span{font-size:11px;color:var(--ink-3);font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.hd-tag{margin-left:4px;padding:4px 9px;border-radius:999px;background:var(--gold-soft);border:1px solid var(--gold-line);color:var(--gold-d);font-size:10.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.hd-actions{margin-left:auto;display:flex;align-items:center;gap:8px}
+.hd-link{display:inline-flex;align-items:center;gap:5px;height:40px;padding:0 13px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:700;color:var(--ink-2);white-space:nowrap;transition:border-color .16s,transform .16s}
+.hd-link:hover{border-color:var(--ink-3);transform:translateY(-1px)}
+.hd-link svg{width:14px;height:14px;flex:none}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 22px;border-radius:12px;font-size:15px;font-weight:700;letter-spacing:-.02em;border:1px solid transparent;cursor:pointer;white-space:nowrap;transition:transform .16s ease,background .16s ease,box-shadow .16s ease,border-color .16s,color .16s}
+.btn:active{transform:translateY(1px)}
+.btn svg{width:16px;height:16px;flex:none}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 20px rgba(225,29,72,.22)}
+.btn-primary:hover{background:var(--accent-d);transform:translateY(-1px);box-shadow:0 12px 26px rgba(225,29,72,.28)}
+.btn-line{background:var(--card);border-color:var(--line);color:var(--ink);box-shadow:var(--shadow-1)}
+.btn-line:hover{border-color:var(--ink-3);transform:translateY(-1px)}
+.btn-gold{background:linear-gradient(135deg,#E7C775,#C9A24B 55%,#B58B34);color:#1B1405;box-shadow:0 10px 24px rgba(201,162,75,.28)}
+.btn-gold:hover{filter:brightness(1.04);transform:translateY(-1px)}
+.btn-sm{height:40px;padding:0 14px;font-size:13.5px;border-radius:10px}
+.btn-sm svg{width:14px;height:14px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(720px 340px at 88% -10%,rgba(201,162,75,.30),transparent 62%),radial-gradient(620px 420px at 4% 108%,rgba(225,29,72,.22),transparent 64%),linear-gradient(135deg,#0E1525 0%,#18223A 54%,#241521 100%);color:#fff;padding:46px 0 104px}
+.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(180deg,rgba(0,0,0,.75),transparent 88%);pointer-events:none}
+.hero-in{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 322px;gap:44px;align-items:center}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;letter-spacing:.02em;color:#E7C775}
+.hero-eyebrow::before{content:"";width:18px;height:2px;border-radius:2px;background:currentColor}
+.hero h1{margin-top:14px;font-size:clamp(30px,3.4vw,46px);line-height:1.18;letter-spacing:-.04em;font-weight:800}
+.hero h1 .hl{color:#E7C775}
+.hero h1 .vs{color:#8FA0BE;font-weight:700;font-size:.62em;margin:0 4px;vertical-align:middle}
+.hero-lead{margin-top:16px;max-width:610px;color:#C4CDDD;font-size:15.5px;line-height:1.72}
+.hero-chips{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.hero-chips span{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);font-size:12px;font-weight:600;color:#DDE4F0;white-space:nowrap}
+.hero-chips span i{width:5px;height:5px;border-radius:50%;background:#E7C775;flex:none}
+.hero-card{border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);padding:18px 20px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.hero-card h2{font-size:12px;font-weight:800;color:#E7C775;letter-spacing:.06em;margin-bottom:10px}
+.hero-card dl{margin:0;display:grid;gap:0}
+.hero-card dl div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:9px 0;border-top:1px solid rgba(255,255,255,.1)}
+.hero-card dl div:first-child{border-top:0}
+.hero-card dt{font-size:12px;color:#9FADC4;font-weight:600;white-space:nowrap}
+.hero-card dd{margin:0;font-size:13px;font-weight:700;color:#F2F5FA;text-align:right}
+
+/* picker */
+.picker{position:relative;z-index:2;margin-top:-58px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-3);padding:16px 18px}
+.picker-in{display:flex;align-items:center;gap:18px}
+.picker-label{flex:none;display:flex;flex-direction:column;gap:2px;padding-left:4px}
+.picker-label b{font-size:13.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.picker-label span{font-size:11px;color:var(--ink-3);font-weight:600;white-space:nowrap}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;flex:1}
+.tab{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:11px 16px;border-radius:13px;border:1px solid var(--line);background:var(--bg-soft);cursor:pointer;text-align:left;min-width:0;transition:background .18s,border-color .18s,color .18s,transform .16s,box-shadow .18s}
+.tab:hover{border-color:var(--ink-3)}
+.tab .tb-brand{font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);line-height:1.3}
+.tab .tb-name{font-size:14.5px;font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tab .tb-price{font-size:11.5px;font-weight:600;color:var(--ink-3);line-height:1.4;white-space:nowrap}
+.tab.is-on{background:linear-gradient(140deg,#141B2D,#26324F 72%,#3B2030);border-color:transparent;box-shadow:0 12px 24px rgba(20,27,45,.22);transform:translateY(-1px)}
+.tab.is-on .tb-brand{color:#E7C775}
+.tab.is-on .tb-name{color:#fff}
+.tab.is-on .tb-price{color:#B9C4D8}
+.tab:focus-visible{outline-offset:2px}
+
+main{padding-bottom:10px}
+.car-panel{display:none}
+.car-panel.on{display:block;animation:fadeUp .32s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* car card */
+.car-card{margin-top:22px;display:grid;grid-template-columns:370px minmax(0,1fr);gap:26px;align-items:stretch;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-1);padding:18px;overflow:hidden}
+.car-media{position:relative;border-radius:15px;overflow:hidden;background:var(--bg-tint);min-height:228px}
+.car-media img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.car-media .cm-badge{position:absolute;left:12px;top:12px;padding:5px 10px;border-radius:999px;background:rgba(20,27,45,.82);color:#fff;font-size:11px;font-weight:700;letter-spacing:.02em;backdrop-filter:blur(6px)}
+.car-media .cm-cap{position:absolute;right:12px;bottom:12px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.9);color:var(--ink-2);font-size:10.5px;font-weight:600}
+.car-info{display:flex;flex-direction:column;justify-content:center;padding:6px 10px 6px 0;min-width:0}
+.car-brand{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.car-brand span{color:var(--ink-3);font-weight:700;letter-spacing:0}
+.car-info h2{margin-top:6px;font-size:clamp(24px,2.3vw,32px);letter-spacing:-.04em}
+.car-sub{margin-top:4px;color:var(--ink-2);font-size:13.5px;font-weight:600}
+.car-price-row{margin-top:16px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;padding-top:14px;border-top:1px solid var(--line)}
+.car-price-row .cp-label{font-size:12px;color:var(--ink-3);font-weight:700}
+.car-price-row .cp-val{font-size:21px;font-weight:800;letter-spacing:-.03em}
+.car-price-row .cp-note{font-size:11.5px;color:var(--ink-3);font-weight:600}
+.kpis{margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kpi{border-radius:14px;padding:13px 15px;background:var(--bg-soft);border:1px solid var(--line-2);min-width:0}
+.kpi.rent{background:var(--accent-soft);border-color:var(--accent-line)}
+.kpi .k-label{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:var(--ink-2);letter-spacing:-.01em}
+.kpi.rent .k-label{color:var(--accent-d)}
+.kpi .k-label i{width:6px;height:6px;border-radius:2px;background:currentColor;flex:none}
+.kpi .k-val{margin-top:4px;font-size:clamp(19px,1.8vw,24px);font-weight:800;letter-spacing:-.035em;line-height:1.25}
+.kpi .k-sub{margin-top:2px;font-size:11.5px;color:var(--ink-3);font-weight:600}
+
+/* section blocks */
+.block{margin-top:26px}
+.block-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:12px;padding:0 2px}
+.block-head h3{font-size:20px;letter-spacing:-.035em}
+.block-head p{font-size:12.5px;color:var(--ink-3);font-weight:600}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.02em;color:var(--accent)}
+.eyebrow::before{content:"";width:16px;height:2px;background:currentColor;border-radius:2px;flex:none}
+
+/* chart */
+.chart-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-1);padding:22px 24px 12px}
+.bar-row{display:grid;grid-template-columns:210px minmax(0,1fr) 190px;align-items:center;gap:16px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.bar-row:last-child{border-bottom:0}
+.bar-row.is-best{position:relative;background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:14px;padding:14px 14px;margin:6px -14px}
+.bar-label{min-width:0}
+.bar-name{display:flex;align-items:center;gap:7px;font-size:15px;font-weight:800;letter-spacing:-.025em;line-height:1.35;flex-wrap:wrap}
+.bar-sub{margin-top:2px;font-size:11.5px;color:var(--ink-3);font-weight:600;line-height:1.45}
+.best{padding:2px 7px;border-radius:999px;background:var(--accent);color:#fff;font-size:10px;font-weight:800;letter-spacing:0;white-space:nowrap}
+.bar-track{height:16px;border-radius:999px;background:#EEF1F6;overflow:hidden;min-width:0}
+.is-best .bar-track{background:rgba(225,29,72,.13)}
+.bar-fill{height:100%;border-radius:999px;width:0;transition:width .7s cubic-bezier(.2,.7,.2,1)}
+.bar-fill.f-install{background:linear-gradient(90deg,#1F2A44,#3A4A6B)}
+.bar-fill.f-rent{background:linear-gradient(90deg,#B3123E,#E11D48 70%,#F0516F)}
+.bar-fill.f-lease{background:linear-gradient(90deg,#9A7A2A,#C9A24B 65%,#E2BF72)}
+.bar-amount{text-align:right;min-width:0}
+.bar-amt{display:block;font-size:19px;font-weight:800;letter-spacing:-.03em;line-height:1.3}
+.is-best .bar-amt{color:var(--accent-d)}
+.bar-amt-sub{display:block;font-size:11.5px;color:var(--ink-3);font-weight:600}
+.insight{margin-top:18px;display:flex;gap:11px;align-items:flex-start;background:var(--gold-soft);border:1px solid var(--gold-line);border-left:4px solid var(--gold);border-radius:14px;padding:14px 16px;font-size:13.5px;line-height:1.7;color:#4B4228}
+.insight svg{width:18px;height:18px;flex:none;margin-top:2px;color:var(--gold-d)}
+.insight b{color:#2C2614;font-weight:800}
+.insight small{display:block;margin-top:4px;font-size:12px;color:#7A6C46;font-weight:600}
+
+/* table */
+.tbl-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-1);overflow:hidden}
+.cmp{width:100%;border-collapse:collapse;table-layout:fixed}
+.cmp col.c-k{width:17%}
+.cmp th,.cmp td{padding:15px 18px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
+.cmp thead th{border-top:0;padding:16px 18px;background:var(--bg-soft);vertical-align:middle}
+.cmp thead th.cmp-k{font-size:12px;font-weight:800;color:var(--ink-3);letter-spacing:.02em}
+.cmp thead th .ch-t{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:800;letter-spacing:-.02em}
+.cmp thead th .ch-s{display:block;margin-top:2px;font-size:11px;color:var(--ink-3);font-weight:600}
+.cmp thead th.hi{background:linear-gradient(150deg,#141B2D,#26324F 70%,#3B2030);color:#fff}
+.cmp thead th.hi .ch-s{color:#C0CADC}
+.cmp thead th.hi .ch-t .best{background:#E7C775;color:#231A04}
+.cmp tbody th{padding:17px 18px;font-size:13.5px;font-weight:800;color:var(--ink);letter-spacing:-.02em;background:var(--card)}
+.cmp tbody td{font-size:13.5px;color:var(--ink-2);background:var(--card)}
+.cmp tbody td.hi{background:#FFFAFB}
+.cmp tbody tr:first-child th,.cmp tbody tr:first-child td{border-top:1px solid var(--line)}
+.cell b{display:block;font-size:15px;font-weight:800;color:var(--ink);letter-spacing:-.03em;line-height:1.4}
+.cmp td.hi .cell b{color:var(--accent-d)}
+.cell span{display:block;margin-top:3px;font-size:11.5px;line-height:1.55;color:var(--ink-3);font-weight:600}
+.cell.total b{font-size:18px}
+.cell .tot{font-size:11.5px;color:var(--ink-3);font-weight:600}
+.calc-line{margin-top:12px;padding:11px 14px;border-radius:12px;background:var(--bg-soft);border:1px solid var(--line-2);font-size:11.5px;color:var(--ink-3);font-weight:600;line-height:1.65}
+.calc-line b{color:var(--ink-2);font-weight:800}
+
+/* notes */
+.notes-grid{margin-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.note{background:var(--bg-soft);border:1px solid var(--line-2);border-radius:14px;padding:15px 17px}
+.note h4{display:flex;gap:8px;align-items:baseline;font-size:13px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.note h4 em{font-style:normal;font-size:11px;font-weight:800;color:var(--gold-d);letter-spacing:0}
+.note p{margin-top:5px;font-size:12.5px;line-height:1.72;color:var(--ink-2);font-weight:500}
+.note p b{color:var(--ink);font-weight:800}
+
+/* cta */
+.cta{position:relative;margin-top:34px;overflow:hidden;border-radius:24px;background:radial-gradient(520px 260px at 94% 0%,rgba(201,162,75,.34),transparent 66%),radial-gradient(460px 300px at 0% 100%,rgba(225,29,72,.24),transparent 64%),linear-gradient(135deg,#0F1626,#1B2540 58%,#2A1824);color:#fff;padding:36px 38px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:26px;align-items:center;box-shadow:var(--shadow-3)}
+.cta .ct-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.02em;color:#E7C775}
+.cta .ct-eyebrow::before{content:"";width:16px;height:2px;background:currentColor;border-radius:2px}
+.cta h2{margin-top:10px;font-size:clamp(22px,2.4vw,30px);letter-spacing:-.04em}
+.cta p{margin-top:10px;max-width:610px;color:#C4CDDD;font-size:14px;line-height:1.72}
+.cta-tags{margin-top:14px;display:flex;flex-wrap:wrap;gap:7px}
+.cta-tags span{padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font-size:11.5px;font-weight:600;color:#DDE4F0}
+.cta-btns{display:flex;flex-direction:column;gap:9px;min-width:214px}
+.cta-btns .btn{width:100%}
+.cta-small{grid-column:1/-1;display:flex;align-items:center;gap:7px;font-size:11.5px;color:#9FADC4;font-weight:600;margin-top:-8px}
+.cta-small svg{width:14px;height:14px;flex:none;color:#E7C775}
+
+/* footer */
+.ft{margin-top:44px;border-top:1px solid var(--line);background:var(--bg-soft);padding:26px 0 34px}
+.ft-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.ft-brand{display:flex;align-items:center;gap:10px}
+.ft-brand .brand-mark{width:30px;height:30px;border-radius:9px}
+.ft-brand .brand-mark img{width:19px;height:19px}
+.ft-brand b{font-size:13.5px;font-weight:800;display:block;line-height:1.3}
+.ft-brand span{font-size:10.5px;color:var(--ink-3);font-weight:600;letter-spacing:.03em}
+.ft-links{display:flex;gap:8px;flex-wrap:wrap}
+.ft-links a{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--ink-2);padding:7px 11px;border-radius:9px;border:1px solid var(--line);background:var(--card)}
+.ft-links a:hover{border-color:var(--ink-3)}
+.ft-biz{margin-top:16px;display:flex;flex-wrap:wrap;gap:4px 20px;font-size:11.5px;color:var(--ink-3);line-height:1.7}
+.ft-biz b{color:var(--ink-2);font-weight:700;margin-right:5px}
+.ft-legal{margin-top:10px;font-size:11px;color:var(--ink-3);line-height:1.75;max-width:980px}
+
+/* tablet */
+@media (max-width:1020px){
+  .hero-in{grid-template-columns:1fr;gap:26px}
+  .hero-card{max-width:520px}
+  .car-card{grid-template-columns:300px minmax(0,1fr)}
+  .bar-row{grid-template-columns:170px minmax(0,1fr) 165px;gap:12px}
+  .cmp th,.cmp td{padding:13px 14px}
+}
+@media (max-width:860px){
+  .brand-txt > span{display:none}
+  .hero-card{display:none}
+  .hd-tag{display:none}
+  .picker-in{flex-direction:column;align-items:stretch;gap:10px}
+  .picker-label{flex-direction:row;align-items:baseline;gap:8px;padding-left:2px}
+  .car-card{grid-template-columns:1fr;gap:16px}
+  .car-media{aspect-ratio:16/9;min-height:0}
+  .car-info{padding:2px 4px 6px}
+  .notes-grid{grid-template-columns:1fr}
+  .cta{grid-template-columns:1fr;padding:28px 24px}
+  .cta-btns{flex-direction:row;min-width:0}
+  .cta-btns .btn{flex:1}
+}
+@media (max-width:760px){
+  .cmp{display:block;table-layout:auto}
+  .cmp colgroup{display:none}
+  .cmp thead{display:none}
+  .cmp tbody{display:block;padding:12px 12px 2px}
+  .cmp tbody tr{display:block;border:1px solid var(--line);border-radius:15px;margin-bottom:10px;padding:4px 14px 6px;background:var(--card);box-shadow:var(--shadow-1)}
+  .cmp tbody th{display:block;padding:10px 2px 6px;font-size:13px;color:var(--accent);background:none;border:0}
+  .cmp tbody td,.cmp tbody td.hi{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:9px 2px;border-top:1px dashed var(--line);background:none;text-align:right}
+  .cmp tbody td::before{content:attr(data-label);flex:none;font-size:11.5px;font-weight:800;color:var(--ink-2);padding-top:2px;text-align:left}
+  .cmp .cell{max-width:68%}
+  .cmp .cell b{font-size:14px}
+  .cmp .cell.total b{font-size:16px}
+  .tbl-card{overflow:visible;background:transparent;border:0;box-shadow:none}
+}
+@media (max-width:640px){
+  .hd-in{height:58px;gap:8px}
+  .brand-txt b{font-size:13.5px}
+  .hd-link span{display:none}
+  .hd-link{padding:0 10px}
+  .hero{padding:30px 0 86px}
+  .hero-lead{font-size:14px}
+  .hero-card{padding:14px 15px}
+  .picker{padding:14px;margin-top:-48px}
+  .tab{padding:9px 8px;align-items:center;text-align:center}
+  .tab .tb-name{font-size:12.5px;max-width:100%}
+  .tab .tb-price{font-size:10.5px}
+  .tab .tb-brand{font-size:9.5px}
+  .car-info h2{font-size:24px}
+  .kpis{grid-template-columns:1fr 1fr;gap:8px}
+  .kpi{padding:11px 12px}
+  .kpi .k-val{font-size:18px}
+  .chart-card{padding:16px 14px 8px}
+  .bar-row{grid-template-columns:1fr;gap:8px;padding:12px 0}
+  .bar-row.is-best{padding:12px 12px;margin:4px -8px}
+  .bar-row .bar-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+  .bar-label{display:flex;flex-direction:column}
+  .bar-amount{text-align:right}
+  .bar-amt{font-size:17px}
+  .bar-top{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+  .bar-track{margin-top:2px}
+  .insight{padding:12px 13px;font-size:12.5px}
+  .cta-btns{flex-direction:column}
+  .cta{padding:24px 20px}
+  .ft-top{align-items:flex-start}
+}
+@media (min-width:641px){
+  .bar-top{display:contents}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<header class="hd">
+  <div class="wrap hd-in">
+    <a class="brand" href="#top" aria-label="오늘부터내차 × 차드림">
+      <span class="brand-mark" aria-hidden="true"><img src="../assets/cd-logo.png" alt="" width="22" height="22"></span>
+      <span class="brand-txt"><b><span>오늘부터내차</span><i aria-hidden="true">×</i><span>차드림</span></b><span>신차 장기렌트 · 리스</span></span>
+    </a>
+    <span class="hd-tag">총비용 비교</span>
+    <div class="hd-actions">
+      <a class="hd-link" href="https://chadream.co.kr" target="_blank" rel="noopener" aria-label="차드림 홈페이지">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        <span>차드림 홈페이지</span>
+      </a>
+      <a class="btn btn-primary btn-sm" href="https://pf.kakao.com/_zWMDX/chat" target="_blank" rel="noopener">
+        카톡 상담
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap hero-in">
+    <div>
+      <p class="hero-eyebrow">48개월 총비용 비교 · 예시 조건</p>
+      <h1>할부 <span class="vs">vs</span> 장기렌트 <span class="vs">vs</span> 오토리스<br><span class="hl">48개월 총비용</span>을 숫자로 비교</h1>
+      <p class="hero-lead">인기 차종 3종을 같은 48개월·무보증 조건에 놓고, 첫 달부터 48개월째까지 실제로 나가는 돈을 모두 더했습니다. 위 차종 탭을 눌러 차종별 비교표를 바꿔 보세요.</p>
+      <div class="hero-chips">
+        <span><i></i>무보증 0원 기준</span>
+        <span><i></i>2026-12-24 등록가 조회</span>
+        <span><i></i>예시 조건 · 가정치 포함</span>
+        <span><i></i>정비·유류비 제외</span>
+      </div>
+    </div>
+    <aside class="hero-card" aria-label="비교 기준 요약">
+      <h2>COMPARE BASIS</h2>
+      <dl>
+        <div><dt>비교 기간</dt><dd>48개월 동일</dd></div>
+        <div><dt>보증금</dt><dd>0원 (무보증)</dd></div>
+        <div><dt>할부 금리 가정</dt><dd>연 5.9% · 원리금균등</dd></div>
+        <div><dt>월 납입금 기준일</dt><dd>2026-12-24 조회</dd></div>
+        <div><dt>차량가 기준</dt><dd>공식 가격표 대표 트림</dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="picker">
+    <div class="picker-in">
+      <div class="picker-label"><b>비교할 차종</b><span>3종 중 선택</span></div>
+      <div class="tabs" role="tablist" aria-label="비교할 차종 선택">
+        <button class="tab is-on" type="button" role="tab" id="tab-modely" aria-controls="panel-modely" aria-selected="true" data-car="modely">
+          <span class="tb-brand">Tesla</span>
+          <span class="tb-name">테슬라 모델 Y</span>
+          <span class="tb-price">차량가 4,999만 원</span>
+        </button>
+        <button class="tab" type="button" role="tab" id="tab-sorento" aria-controls="panel-sorento" aria-selected="false" tabindex="-1" data-car="sorento">
+          <span class="tb-brand">Kia</span>
+          <span class="tb-name">기아 쏘렌토</span>
+          <span class="tb-price">차량가 3,963만 원</span>
+        </button>
+        <button class="tab" type="button" role="tab" id="tab-g80" aria-controls="panel-g80" aria-selected="false" tabindex="-1" data-car="g80">
+          <span class="tb-brand">Genesis</span>
+          <span class="tb-name">제네시스 G80</span>
+          <span class="tb-price">차량가 6,063만 원</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- ================= TESLA MODEL Y ================= -->
+    <section class="car-panel on" id="panel-modely" role="tabpanel" aria-labelledby="tab-modely" data-car="modely">
+      <div class="car-card">
+        <div class="car-media">
+          <img src="../assets/cars/modely.webp" alt="테슬라 모델 Y 공식 차량 이미지" width="1000" height="625">
+          <span class="cm-badge">EV · 2027년형</span>
+          <span class="cm-cap">제조사 공식 이미지</span>
+        </div>
+        <div class="car-info">
+          <p class="car-brand">Tesla <span>· 전기 SUV</span></p>
+          <h2>테슬라 모델 Y</h2>
+          <p class="car-sub">Premium RWD · 5인승 · 1회 충전 400km · 2027년형</p>
+          <div class="car-price-row">
+            <span class="cp-label">공식 차량가</span>
+            <span class="cp-val">4,999만 원</span>
+            <span class="cp-note">2026-10-01 Tesla Korea 가격 · 옵션·보조금 전</span>
+          </div>
+          <div class="kpis">
+            <div class="kpi rent">
+              <p class="k-label"><i aria-hidden="true"></i>장기렌트 48개월</p>
+              <p class="k-val mono">월 767,145원</p>
+              <p class="k-sub">무보증 0원 · 보험·세금 포함</p>
+            </div>
+            <div class="kpi">
+              <p class="k-label"><i aria-hidden="true"></i>오토리스 48개월</p>
+              <p class="k-val mono">월 697,600원</p>
+              <p class="k-sub">무보증 0원 · 보험·세금 별도</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-head">
+          <div>
+            <p class="eyebrow">48-Month Total Cost</p>
+            <h3 style="margin-top:6px">48개월 총지출 비교 — 테슬라 모델 Y</h3>
+          </div>
+          <p>같은 48개월 · 보증금 0원 기준</p>
+        </div>
+        <div class="chart-card">
+          <div class="bar-row">
+            <div class="bar-label">
+              <div class="bar-name">할부 구매</div>
+              <p class="bar-sub">연 5.9% 가정 + 취득세·보험·세금</p>
+            </div>
+            <div class="bar-track"><div class="bar-fill f-install" data-w="100" style="width:100%"></div></div>
+            <div class="bar-amount"><span class="bar-amt mono">65,862,148원</span><span class="bar-amt-sub">약 6,586만 원</span></div>
+          </div>
+          <div class="bar-row is-best">
+            <div class="bar-label">
+              <div class="bar-name">장기렌트 <span class="best">최저 총지출</span></div>
+              <p class="bar-sub">월 767,145원 × 48개월 · 보험·세금 포함</p>
+            </div>
+            <div class="bar-track" role="img" aria-label="장기렌트 48개월 총지출 36,822,960원, 할부 구매 대비 55.9%"><div class="bar-fill f-rent" data-w="55.9" style="width:55.9%"></div></div>
+            <div class="bar-amount"><span class="bar-amt mono">36,822,960원</span><span class="bar-amt-sub">약 3,682만 원</span></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">
+              <div class="bar-name">오토리스</div>
+              <p class="bar-sub">월 697,600원 × 48개월 + 취득세·보험·세금</p>
+            </div>
+            <div class="bar-track"><div class="bar-fill f-lease" data-w="65.4" style="width:65.4%"></div></div>
+            <div class="bar-amount"><span class="bar-amt mono">43,104,100원</span><span class="bar-amt-sub">약 4,310만 원</span></div>
+          </div>
+          <div class="insight">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3L12 3z"/><path d="M12 10v4M12 17h.01"/></svg>
+            <div>
+              이 예시 조건에서는 <b>장기렌트가 36,822,960원</b>으로 가장 낮았습니다. 오토리스보다 <b>6,281,140원</b>, 할부 구매보다 <b>29,039,188원</b> 적습니다.
+              <small>단, 할부 구매는 48개월 뒤 차량이 내 명의로 남습니다. 단순 총지출만이 아니라 만기 선택권까지 함께 비교하세요.</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-head">
+          <div>
+            <p class="eyebrow">Detail</p>
+            <h3 style="margin-top:6px">항목별 상세 비교</h3>
+          </div>
+          <p>단위: 원 · 48개월 · 보증금 0원</p>
+        </div>
+        <div class="tbl-card">
+          <table class="cmp">
+            <caption class="sr-only">테슬라 모델 Y 할부 구매·장기렌트·오토리스 48개월 항목별 총비용 비교표</caption>
+            <colgroup><col class="c-k"><col><col><col></colgroup>
+            <thead>
+              <tr>
+                <th scope="col" class="cmp-k">구분</th>
+                <th scope="col"><span class="ch-t">할부 구매</span><span class="ch-s">내 명의 · 취득</span></th>
+                <th scope="col" class="hi"><span class="ch-t">장기렌트 <span class="best">최저</span></span><span class="ch-s">렌터카 법인 명의 · 하·허·호 번호판</span></th>
+                <th scope="col"><span class="ch-t">오토리스</span><span class="ch-s">캐피탈 명의 · 일반 번호판</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">월 납입금</th>
+                <td data-label="할부 구매"><div class="cell"><b class="mono">1,171,726원</b><span>48개월 원리금균등 · 연 5.9% 가정</span></div></td>
+                <td data-label="장기렌트" class="hi"><div class="cell"><b class="mono">767,145원</b><span>48개월 · 보험·세금 포함</span></div></td>
+                <td data-label="오토리스"><div class="cell"><b class="mono">697,600원</b><span>48개월 · 보험·세금 별도</span></div></td>
+              </tr>
+              <tr>
+                <th scope="row">초기 취득세·등록비</th>
+                <td data-label="할부 구매"><div class="cell"><b class="mono">3,899,300원</b><span>취득세 3,499,300 + 등록·공채 400,000</span></div></td>
+                <td data-label="장기렌트" class="hi"><div class="cell"><b class="mono">0원</b><span>무보증 · 취득세·등록비 포함</span></div></td>
+                <td data-label="오토리스"><div class="cell"><b class="mono">3,899,300원</b><span>취득세 3,499,300 + 등록·공채 400,000</span></div></td>
+              </tr>
+              <tr>
+                <th scope="row">4년 보험·세금</th>
+                <td data-label="할부 구매"><div class="cell"><b class="mono">5,720,000원</b><span>보험 5,200,000 + 자동차세 520,000</span></div></td>
+                <td data-label="장기렌트" class="hi"><div class="cell"><b class="mono">0원</b><span>월 납입금에 포함</span></div></td>
+                <td data-label="오토리스"><div class="cell"><b class="mono">5,720,000원</b><span>보험 5,200,000 + 자동차세 520,000</span></div></td>
+              </tr>
+              <tr>
+                <th scope="row">48개월 총 지출</th>
+                <td data-label="할부 구매"><div class="cell total"><b class="mono">65,862,148원</b><span class="tot">융자 원리금 56,242,848 + 초기·보험·세금 9,619,300</span></div></td>
+                <td data-label="장기렌트" class="hi"><div class="cell total"><b class="mono">36,822,960원</b><span class="tot">월 767,145 × 48개월</span></div></td>
+                <td data-label="오토리스"><div class="cell total"><b class="mono">43,104,100원</b><span class="tot">리스료 33,484,800 + 초기·보험·세금 9,619,300</span></div></td>
+              </tr>
+              <tr>
+                <th scope="row">만기 선택권</th>
+                <td data-label="할부 구매"><div class="cell"><b>내 명의 차량 보유</b><span>48개월 후 소유권 완전 취득</span></div></td>
+                <td data-label="장기렌트" class="hi"><div class="cell"><b>반납 · 인수 · 승계</b><span>반납 시 추가 비용 없음(상태·주행거리 정산) · 인수는 별도 인수금</span></div></td>
+                <td data-label="오토리스"><div class="cell"><b>반납 · 인수 · 재리스</b><span>인수는 잔존가치 납부 · 반납 시 상태 정산</span></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="calc-line"><b>이 차의 계산 기준</b> · 공식 차량가 4,999만 원(2027년형 Premium RWD) · 취득세 7%(3,499,300원) · 등록·공채 매입비 40만 원 가정 · 자동차세 연 13만 원(전기차 정액, 지방교육세 포함) · 보험료 연 130만 원 가정 · 전기차 보조금(국비 170만 원 + 지방비)과 취득세 감면 미반영</p>
+      </div>
+    </section>
+
+    <!-- ================= KIA SORENTO ================= -->
+    <section class="car-panel" id="panel-sorento" role="tabpanel" aria-labelledby="tab-sorento" data-car="sorento">
+      <div class="car-card">
+        <div class="car-media">
+          <img src="../assets/cars/sorento.webp" alt="기아 쏘렌토 공식 차량 이미지" width="1000" height="625" loading="lazy">
+          <span class="cm-badge">HEV · 2027년형</span>
+          <span class="cm-cap">제조사 공식 이미지</span>
+        </div>
+        <div class="car-info">
+          <p class="car-brand">Kia <span>· 중형 SUV</span></p>
+          <h2>기아 쏘렌토</h2>
+          <p class="car-sub">1.6 터보 하이브리드 · 5인승 · 2027년형</p>
+          <div class="car-price-row">
+            <span class="cp-label">공식 차량가</span>
+            <span class="cp-val">3,963만 원</span>
+            <span class="cp-note">프레스티지 2WD · 2026-11-01 기아 가격표 · 세제혜택 후</span>
+          </div>
+          <div class="kpis">
+            <div class="kpi rent">
+              <p class="k-label"><i aria-hidden="true"></i>장기렌트 48개월</p>
+              <p class="k-val mono">월 452,588원</p>
+              <p class="k-sub">무보증 0원 · 보험·세금 포함</p>
+            </div>
+            <div class="kpi">
+              <p class="k-label"><i aria-hidden="true"></i>오토리스 48개월</p>
+              <p class="k-val mono">월 471,639원</p>
+              <p class="k-sub">무보증 0원 · 보험·세금 별도</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-head">
+          <div>
+            <p class="eyebrow">48-Month Total Cost</p>
+            <h3 style="margin-top:6px">48개월 총지출 비교 — 기아 쏘렌토</h3>
+          </div>
+          <p>같은 48개월 · 보증금 0원 기준</p>
+        </div>
+        <div class="chart-card">
+          <div class="bar-row">
+            <div class="bar-label">
+              <div class="bar-name">할부 구매</div>
+              <p class="bar-sub">연 5.9% 가정 + 취득세·보험·세금</p>
+            </div>
+            <div class="bar-track"><div class="bar-fill f-install" data-w="100" style="width:100%"></div></div>
+            <div class="bar-amount"><span class="bar-amt mono">53,324,452원</span><span class="bar-amt-sub">약 5,332만 원</span></div>
+          </div>
+          <div class="bar-row is-best">
+            <div class="bar-label">
+              <div class="bar-name">장기렌트 <span class="best">최저 총지출</span></div>
+              <p class="bar-sub">월 452,588원 × 48개월 · 보험·세금 포함</p>
+            </div>
+            <div class="bar-track" role="img" aria-label="장기렌트 48개월 총지출 21,724,224원, 할부 구매 대비 40.7%"><div class="bar-fill f-rent" data-w="40.7" style="width:40.7%"></div></div>
+            <div class="bar-amount"><span class="bar-amt mono">21,724,224원</span><span class="bar-amt-sub">약 2,172만 원</span></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">
+              <div class="bar-name">오토리스</div>
+              <p class="bar-sub">월 471,639원 × 48개월 + 취득세·보험·세금</p>
+            </div>
+            <div class="bar-track"><div class="bar-fill f-lease" data-w="58.8" style="width:58.8%"></div></div>
+            <div class="bar-amount"><span class="bar-amt mono">31,376,116원</span><span class="bar-amt-sub">약 3,138만 원</span></div>
+          </div>
+          <div class="insight">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3L12 3z"/><path d="M12 10v4M12 17h.01"/></svg>
+            <div>
+              이 예시 조건에서는 <b>장기렌트가 21,724,224원</b>으로 가장 낮았습니다. 오토리스보다 <b>9,651,892원</b>, 할부 구매보다 <b>31,600,228원</b> 적습니다.
+              <small>단, 할부 구매는 48개월 뒤 차량이 내 명의로 남습니다. 단순 총지출만이 아니라 만기 선택권까지 함께 비교하세요.</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-head">
+          <div>
+            <p class="eyebrow">Detail</p>
+            <h3 style="margin-top:6px">항목별 상세 비교</h3>
+          </div>
+          <p>단위: 원 · 48개월 · 보증금 0원</p>
+        </div>
+        <div class="tbl-card">
+          <table class="cmp">
+            <caption class="sr-only">기아 쏘렌토 할부 구매·장기렌트·오토리스 48개월 항목별 총비용 비교표</caption>
+            <colgroup><col class="c-k"><col><col><col></colgroup>
+            <thead>
+              <tr>
+                <th scope="col" class="cmp-k">구분</th>
+                <th scope="col"><span class="ch-t">할부 구매</span><span class="ch-s">내 명의 · 취득</span></th>
+                <th scope="col" class="hi"><span class="ch-t">장기렌트 <span class="best">최저</span></span><span class="ch-s">렌터카 법인 명의 · 하·허·호 번호판</span></th>
+                <th scope="col"><span class="ch-t">오토리스</span><span class="ch-s">캐피탈 명의 · 일반 번호판</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">월 납입금</th>
+                <td data-label="할부 구매"><div class="cell"><b class="mono">928,896원</b><span>48개월 원리금균등 · 연 5.9% 가정</span></div></td>
+                <td data-label="장기렌트" class="hi"><div class="cell"><b class="mono">452,588원</b><span>48개월 · 보험·세금 포함</span></div></td>
+                <td data-label="오토리스"><div class="cell"><b class="mono">471,639원</b><span>48개월 · 보험·세금 별도</span></div></td>
+              </tr>
+              <tr>
+                <th scope="row">초기 취득세·등록비</th>
+                <td data-label="할부 구매"><div class="cell"><b class="mono">3,174,100원</b><span>취득세 2,774,100 + 등록·공채 400,000</span></div></td>
+                <td data-label="장기렌트" class="hi"><div class="cell"><b class="mono">0원</b><span>무보증 · 취득세·등록비 포함</span></div></td>
+                <td data-label="오토리스"><div class="cell"><b class="mono">3,174,100원</b><span>취득세 2,774,100 + 등록·공채 400,000</span></div></td>
+              </tr>
+              <tr>
+                <th scope="row">4년 보험·세금</th>
+                <td data-label="할부 구매"><div class="cell"><b class="mono">5,563,344원</b><span>보험 4,400,000 + 자동차세 1,163,344</span></div></td>
+                <td data-label="장기렌트" class="hi"><div class="cell"><b class="mono">0원</b><span>월 납입금에 포함</span></div></td>
+                <td data-label="오토리스"><div class="cell"><b class="mono">5,563,344원</b><span>보험 4,400,000 + 자동차세 1,163,344</span></div></td>
+              </tr>
+              <tr>
+                <th scope="row">48개월 총 지출</th>
+                <td data-label="할부 구매"><div class="cell total"><b class="mono">53,324,452원</b><span class="tot">융자 원리금 44,587,008 + 초기·보험·세금 8,737,444</span></div></td>
+                <td data-label="장기렌트" class="hi"><div class="cell total"><b class="mono">21,724,224원</b><span class="tot">월 452,588 × 48개월</span></div></td>
+                <td data-label="오토리스"><div class="cell total"><b class="mono">31,376,116원</b><span class="tot">리스료 22,638,672 + 초기·보험·세금 8,737,444</span></div></td>
+              </tr>
+              <tr>
+                <th scope="row">만기 선택권</th>
+                <td data-label="할부 구매"><div class="cell"><b>내 명의 차량 보유</b><span>48개월 후 소유권 완전 취득</span></div></td>
+                <td data-label="장기렌트" class="hi"><div class="cell"><b>반납 · 인수 · 승계</b><span>반납 시 추가 비용 없음(상태·주행거리 정산) · 인수는 별도 인수금</span></div></td>
+                <td data-label="오토리스"><div class="cell"><b>반납 · 인수 · 재리스</b><span>인수는 잔존가치 납부 · 반납 시 상태 정산</span></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="calc-line"><b>이 차의 계산 기준</b> · 공식 차량가 3,963만 원(2027 쏘렌토 1.6 하이브리드 프레스티지 2WD, 세제혜택 후) · 취득세 7%(2,774,100원) · 등록·공채 매입비 40만 원 가정 · 자동차세 연 290,836원(1,598cc · 지방교육세 포함) · 보험료 연 110만 원 가정</p>
+      </div>
+    </section>
+
+    <!-- ================= GENESIS G80 ================= -->
+    <section class="car-panel" id="panel-g80" role="tabpanel" aria-labelledby="tab-g80" data-car="g80">
+      <div class="car-card">
+        <div class="car-media">
+          <img src="../assets/cars/g80.webp" alt="제네시스 G80 공식 차량 이미지" width="1000" height="625" loading="lazy">
+          <span class="cm-badge">가솔린 2.5T · 준대형 세단</span>
+          <span class="cm-cap">제조사 공식 이미지</span>
+        </div>
+        <div class="car-info">
+          <p class="car-brand">Genesis <span>· 준대형 세단</span></p>
+          <h2>제네시스 G80</h2>
+          <p class="car-sub">2.5 가솔린 터보 2WD · 5인승 · 2026년형</p>
+          <div class="car-price-row">
+            <span class="cp-label">공식 차량가</span>
+            <span class="cp-val">6,063만 원</span>
+            <span class="cp-note">기본 모델 2.5 터보 2WD · 2026-12-01 제네시스 가격표</span>
+          </div>
+          <div class="kpis">
+            <div class="kpi rent">
+              <p class="k-label"><i aria-hidden="true"></i>장기렌트 48개월</p>
+              <p class="k-val mono">월 763,970원</p>
+              <p class="k-sub">무보증 0원 · 보험·세금 포함</p>
+            </div>
+            <div class="kpi">
+              <p class="k-label"><i aria-hidden="true"></i>오토리스 48개월</p>
+              <p class="k-val mono">월 744,490원</p>
+              <p class="k-sub">무보증 0원 · 보험·세금 별도</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-head">
+          <div>
+            <p class="eyebrow">48-Month Total Cost</p>
+            <h3 style="margin-top:6px">48개월 총지출 비교 — 제네시스 G80</h3>
+          </div>
+          <p>같은 48개월 · 보증금 0원 기준</p>
+        </div>
+        <div class="chart-card">
+          <div class="bar-row">
+            <div class="bar-label">
+              <div class="bar-name">할부 구매</div>
+              <p class="bar-sub">연 5.9% 가정 + 취득세·보험·세금</p>
+            </div>
+            <div class="bar-track"><div class="bar-fill f-install" data-w="100" style="width:100%"></div></div>
+            <div class="bar-amount"><span class="bar-amt mono">81,454,692원</span><span class="bar-amt-sub">약 8,145만 원</span></div>
+          </div>
+          <div class="bar-row is-best">
+            <div class="bar-label">
+              <div class="bar-name">장기렌트 <span class="best">최저 총지출</span></div>
+              <p class="bar-sub">월 763,970원 × 48개월 · 보험·세금 포함</p>
+            </div>
+            <div class="bar-track" role="img" aria-label="장기렌트 48개월 총지출 36,670,560원, 할부 구매 대비 45.0%"><div class="bar-fill f-rent" data-w="45.0" style="width:45%"></div></div>
+            <div class="bar-amount"><span class="bar-amt mono">36,670,560원</span><span class="bar-amt-sub">약 3,667만 원</span></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">
+              <div class="bar-name">오토리스</div>
+              <p class="bar-sub">월 744,490원 × 48개월 + 취득세·보험·세금</p>
+            </div>
+            <div class="bar-track"><div class="bar-fill f-lease" data-w="60.1" style="width:60.1%"></div></div>
+            <div class="bar-amount"><span class="bar-amt mono">48,976,500원</span><span class="bar-amt-sub">약 4,898만 원</span></div>
+          </div>
+          <div class="insight">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3L12 3z"/><path d="M12 10v4M12 17h.01"/></svg>
+            <div>
+              이 예시 조건에서는 <b>장기렌트가 36,670,560원</b>으로 가장 낮았습니다. 오토리스보다 <b>12,305,940원</b>, 할부 구매보다 <b>44,784,132원</b> 적습니다.
+              <small>단, 할부 구매는 48개월 뒤 차량이 내 명의로 남습니다. 단순 총지출만이 아니라 만기 선택권까지 함께 비교하세요.</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-head">
+          <div>
+            <p class="eyebrow">Detail</p>
+            <h3 style="margin-top:6px">항목별 상세 비교</h3>
+          </div>
+          <p>단위: 원 · 48개월 · 보증금 0원</p>
+        </div>
+        <div class="tbl-card">
+          <table class="cmp">
+            <caption class="sr-only">제네시스 G80 할부 구매·장기렌트·오토리스 48개월 항목별 총비용 비교표</caption>
+            <colgroup><col class="c-k"><col><col><col></colgroup>
+            <thead>
+              <tr>
+                <th scope="col" class="cmp-k">구분</th>
+                <th scope="col"><span class="ch-t">할부 구매</span><span class="ch-s">내 명의 · 취득</span></th>
+                <th scope="col" class="hi"><span class="ch-t">장기렌트 <span class="best">최저</span></span><span class="ch-s">렌터카 법인 명의 · 하·허·호 번호판</span></th>
+                <th scope="col"><span class="ch-t">오토리스</span><span class="ch-s">캐피탈 명의 · 일반 번호판</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">월 납입금</th>
+                <td data-label="할부 구매"><div class="cell"><b class="mono">1,421,119원</b><span>48개월 원리금균등 · 연 5.9% 가정</span></div></td>
+                <td data-label="장기렌트" class="hi"><div class="cell"><b class="mono">763,970원</b><span>48개월 · 보험·세금 포함</span></div></td>
+                <td data-label="오토리스"><div class="cell"><b class="mono">744,490원</b><span>48개월 · 보험·세금 별도</span></div></td>
+              </tr>
+              <tr>
+                <th scope="row">초기 취득세·등록비</th>
+                <td data-label="할부 구매"><div class="cell"><b class="mono">4,644,100원</b><span>취득세 4,244,100 + 등록·공채 400,000</span></div></td>
+                <td data-label="장기렌트" class="hi"><div class="cell"><b class="mono">0원</b><span>무보증 · 취득세·등록비 포함</span></div></td>
+                <td data-label="오토리스"><div class="cell"><b class="mono">4,644,100원</b><span>취득세 4,244,100 + 등록·공채 400,000</span></div></td>
+              </tr>
+              <tr>
+                <th scope="row">4년 보험·세금</th>
+                <td data-label="할부 구매"><div class="cell"><b class="mono">8,596,880원</b><span>보험 6,000,000 + 자동차세 2,596,880</span></div></td>
+                <td data-label="장기렌트" class="hi"><div class="cell"><b class="mono">0원</b><span>월 납입금에 포함</span></div></td>
+                <td data-label="오토리스"><div class="cell"><b class="mono">8,596,880원</b><span>보험 6,000,000 + 자동차세 2,596,880</span></div></td>
+              </tr>
+              <tr>
+                <th scope="row">48개월 총 지출</th>
+                <td data-label="할부 구매"><div class="cell total"><b class="mono">81,454,692원</b><span class="tot">융자 원리금 68,213,712 + 초기·보험·세금 13,240,980</span></div></td>
+                <td data-label="장기렌트" class="hi"><div class="cell total"><b class="mono">36,670,560원</b><span class="tot">월 763,970 × 48개월</span></div></td>
+                <td data-label="오토리스"><div class="cell total"><b class="mono">48,976,500원</b><span class="tot">리스료 35,735,520 + 초기·보험·세금 13,240,980</span></div></td>
+              </tr>
+              <tr>
+                <th scope="row">만기 선택권</th>
+                <td data-label="할부 구매"><div class="cell"><b>내 명의 차량 보유</b><span>48개월 후 소유권 완전 취득</span></div></td>
+                <td data-label="장기렌트" class="hi"><div class="cell"><b>반납 · 인수 · 승계</b><span>반납 시 추가 비용 없음(상태·주행거리 정산) · 인수는 별도 인수금</span></div></td>
+                <td data-label="오토리스"><div class="cell"><b>반납 · 인수 · 재리스</b><span>인수는 잔존가치 납부 · 반납 시 상태 정산</span></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="calc-line"><b>이 차의 계산 기준</b> · 공식 차량가 6,063만 원(2026 G80 가솔린 2.5 터보 기본 모델 2WD, 개별소비세 5% 기준) · 취득세 7%(4,244,100원) · 등록·공채 매입비 40만 원 가정 · 자동차세 연 649,220원(2,497cc · 지방교육세 포함) · 보험료 연 150만 원 가정</p>
+      </div>
+    </section>
+
+    <!-- NOTES -->
+    <section class="block" id="notes" aria-labelledby="notes-title">
+      <div class="block-head">
+        <div>
+          <p class="eyebrow">Notice</p>
+          <h2 id="notes-title" style="margin-top:6px;font-size:22px;letter-spacing:-.035em">꼭 확인해 주세요 — 예시 조건과 가정</h2>
+        </div>
+        <p>2026-12-24 기준</p>
+      </div>
+      <div class="notes-grid">
+        <div class="note">
+          <h4><em>01</em>공통 조건</h4>
+          <p>모든 금액은 <b>48개월 · 보증금 0원(무보증)</b> 기준입니다. 월 납입금은 2026-12-24 차드림 홈페이지에 등록된 <b>무보증 48개월 최저가 예시</b>이고, 실제 조건은 금융사 심사·차량가·옵션·계약 시점에 따라 달라집니다.</p>
+        </div>
+        <div class="note">
+          <h4><em>02</em>할부 구매 가정</h4>
+          <p>차량가 전액을 <b>48개월 원리금균등 · 연 5.9% 고정금리</b>로 가정했습니다. 실제 금리·선수금·기간에 따라 달라집니다. 취득세 7%와 등록·공채 매입비 40만 원을 초기에 부담하고, 보험료·자동차세는 4년치를 합산했습니다.</p>
+        </div>
+        <div class="note">
+          <h4><em>03</em>장기렌트 가정</h4>
+          <p><b>월 납입금 × 48개월</b>입니다. 무보증 조건이라 초기 비용이 없고, 취득세·등록비·보험료·자동차세가 월 납입금에 포함됩니다. 만기 반납 기준이며 인수·승계 시 별도 조건이 붙습니다.</p>
+        </div>
+        <div class="note">
+          <h4><em>04</em>오토리스 가정</h4>
+          <p><b>월 리스료 × 48개월 + 취득세·등록비 + 4년 보험·자동차세</b>입니다. 리스료에는 보험료·자동차세가 포함되지 않아 이용자가 별도로 부담합니다. 만기 반납·인수·재리스를 선택할 수 있고, 인수 시 잔존가치를 납부합니다.</p>
+        </div>
+        <div class="note">
+          <h4><em>05</em>차량가 기준</h4>
+          <p>모델 Y <b>4,999만 원</b>(Premium RWD, 2026-10-01) · 쏘렌토 <b>3,963만 원</b>(1.6 하이브리드 프레스티지 2WD, 세제혜택 후, 2026-11-01) · G80 <b>6,063만 원</b>(2.5 터보 기본 모델 2WD, 개별소비세 5%, 2026-12-01). 옵션·트림·지역에 따라 달라집니다.</p>
+        </div>
+        <div class="note">
+          <h4><em>06</em>자동차세 가정</h4>
+          <p>지방교육세 포함·차령 경감 미반영 기준으로 모델 Y <b>연 13만 원</b>(전기차 정액), 쏘렌토 <b>연 290,836원</b>(1,598cc), G80 <b>연 649,220원</b>(2,497cc)을 적용했습니다.</p>
+        </div>
+        <div class="note">
+          <h4><em>07</em>보험료 가정</h4>
+          <p>40대 개인 · 연간 기준으로 모델 Y <b>130만 원</b>, 쏘렌토 <b>110만 원</b>, G80 <b>150만 원</b>을 가정했습니다. 실제 보험료는 연령·운전경력·사고이력·지역·보험사에 따라 달라질 수 있습니다.</p>
+        </div>
+        <div class="note">
+          <h4><em>08</em>계산에서 제외한 항목</h4>
+          <p>주유·충전비, 통행료, 세차·용품, 과태료, 사고·손상 정산은 제외했습니다. 정기점검·소모품 교체는 <b>장기렌트에는 포함</b>되고, 할부·오토리스는 본인 부담이라 금액에 넣지 않았습니다.</p>
+        </div>
+        <div class="note">
+          <h4><em>09</em>만기 잔존가치와 선택권</h4>
+          <p>할부 구매는 48개월 뒤 차량이 내 명의로 남습니다. 장기렌트·오토리스는 반납 또는 별도 인수금으로 인수합니다. 그래서 <b>48개월 총지출만이 아니라 만기 선택권까지 함께</b> 비교하시길 권합니다.</p>
+        </div>
+        <div class="note">
+          <h4><em>10</em>번호판·보조금·감면</h4>
+          <p>장기렌트는 렌터카 법인 명의 · <b>하·허·호 번호판</b>, 할부·오토리스는 일반 번호판입니다. 전기차 보조금(국비 170만 원 + 지방비)과 전기차·하이브리드 취득세 감면은 이 예시에 반영하지 않았습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta" aria-labelledby="cta-title">
+      <div>
+        <p class="ct-eyebrow">내 조건으로 다시 계산</p>
+        <h2 id="cta-title">내 조건(주행거리·신용·보증금)으로<br>비교표 받기</h2>
+        <p>같은 차종이라도 주행거리·신용등급·보증금·선납금에 따라 월 납입금이 달라집니다. 연락처를 남겨 주시면 20개 금융·렌트사 비교표를 카톡·문자로 보내 드리고, 원하실 때만 통화로 안내합니다.</p>
+        <div class="cta-tags">
+          <span>주행거리</span><span>신용등급</span><span>보증금·선납금</span><span>계약기간 36·48·60개월</span>
+        </div>
+      </div>
+      <div class="cta-btns">
+        <a class="btn btn-gold" href="https://pf.kakao.com/_zWMDX/chat" target="_blank" rel="noopener">
+          카톡으로 비교표 받기
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+        </a>
+        <a class="btn btn-line" href="https://chadream.co.kr" target="_blank" rel="noopener">
+          차드림 홈페이지로 돌아가기
+        </a>
+      </div>
+      <p class="cta-small">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 01-8.5 8.5H7l-4 2 1.2-4.3A8.5 8.5 0 1121 11.5z"/></svg>
+        전화 영업 없음 · 연락처는 견적 발송에만 사용합니다
+      </p>
+    </section>
+
+  </main>
+</div>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-top">
+      <div class="ft-brand">
+        <span class="brand-mark" aria-hidden="true"><img src="../assets/cd-logo.png" alt="" width="19" height="19"></span>
+        <div><b>주식회사 차드림</b><span>CHADREAM · LEASE &amp; RENT</span></div>
+      </div>
+      <div class="ft-links">
+        <a href="https://chadream.co.kr" target="_blank" rel="noopener">차드림 홈페이지 ↗</a>
+        <a href="https://pf.kakao.com/_zWMDX/chat" target="_blank" rel="noopener">카톡 상담 ↗</a>
+      </div>
+    </div>
+    <div class="ft-biz">
+      <span><b>상호</b>주식회사 차드림</span>
+      <span><b>대표자</b>정상훈</span>
+      <span><b>사업자등록번호</b>462-81-03510</span>
+      <span><b>사업장</b>경기도 의정부시 문화로 10, C동 10층 1006호 (고산동)</span>
+    </div>
+    <p class="ft-legal">차량가는 각 제조사 공식 가격표의 대표 트림 기준이고, 월 납입금은 2026-12-24 차드림 홈페이지 등록 기준 무보증 48개월 최저가 예시입니다. 할부 금리·보험료·자동차세·등록비는 계산을 위한 가정치이며, 실제 조건은 금융사 심사와 상담으로 확정됩니다. 차량 사진 © Tesla · Kia · Genesis (제조사 공식 이미지, 차종 소개용).</p>
+    <p class="ft-legal">© 2026 주식회사 차드림. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.car-panel'));
+  var order = ['modely','sorento','g80'];
+
+  function animateBars(panel){
+    if (!panel) return;
+    var fills = panel.querySelectorAll('.bar-fill');
+    fills.forEach(function(f){
+      var w = f.getAttribute('data-w') + '%';
+      f.style.transition = 'none';
+      f.style.width = '0%';
+      // force reflow then animate
+      void f.offsetWidth;
+      f.style.transition = '';
+      requestAnimationFrame(function(){ f.style.width = w; });
+    });
+  }
+
+  function select(car, focus){
+    if (order.indexOf(car) === -1) car = 'modely';
+    tabs.forEach(function(t){
+      var on = t.getAttribute('data-car') === car;
+      t.classList.toggle('is-on', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      if (on && focus) t.focus();
+    });
+    panels.forEach(function(p){
+      var on = p.getAttribute('data-car') === car;
+      p.classList.toggle('on', on);
+      if (on) animateBars(p);
+    });
+    try { history.replaceState(null, '', '#' + car); } catch(e) {}
+  }
+
+  tabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ select(t.getAttribute('data-car')); });
+    t.addEventListener('keydown', function(e){
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        var n = (i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+        select(tabs[n].getAttribute('data-car'), true);
+      } else if (e.key === 'Home' || e.key === 'End') {
+        e.preventDefault();
+        var j = e.key === 'Home' ? 0 : tabs.length - 1;
+        select(tabs[j].getAttribute('data-car'), true);
+      }
+    });
+  });
+
+  var initial = (location.hash || '').replace('#', '');
+  select(order.indexOf(initial) !== -1 ? initial : 'modely');
+})();
+</script>
+</body>
+</html>
