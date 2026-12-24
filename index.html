@@ -746,6 +746,51 @@ body.qm-lock{overflow:hidden}
   .ye-perks li{font-size:10px;padding:0 7px}
 }
 </style>
+
+<style id="chazm-step1-style">
+/* ===== chazm step1 preview: 전화 영업 없음 안심 문구 · 구매방식 비교표 ===== */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+/* hero 안심 칩 */
+.hero-chips span.assure{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent-d);font-weight:700;gap:7px;padding-left:10px}
+.hero-chips span.assure svg{width:13px;height:13px;flex:none}
+/* 견적 모달 안심 안내 */
+.qm-assure{display:flex;align-items:flex-start;gap:8px;margin:10px 0 0;padding:9px 12px;border-radius:11px;background:var(--bg-soft);border:1px solid var(--line);color:var(--ink-2);font-size:12px;font-weight:600;line-height:1.62;letter-spacing:-.01em;word-break:keep-all}
+.qm-assure svg{width:15px;height:15px;flex:none;margin-top:2px;color:var(--accent)}
+.qm-assure b{color:var(--accent-d);font-weight:800}
+/* 구매방식 비교표 */
+.cmp-t{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13.5px;line-height:1.62}
+.cmp-t th,.cmp-t td{padding:14px 16px;text-align:left;vertical-align:middle;border-bottom:1px solid var(--line-2);word-break:keep-all}
+.cmp-t thead th{background:var(--navy);color:#fff;padding:13px 16px 12px;vertical-align:middle}
+.cmp-t thead th.cmp-k{width:112px;font-size:12px;font-weight:700;color:rgba(255,255,255,.6);letter-spacing:.02em}
+.cmp-t thead th.cmp-hi{background:var(--accent)}
+.cmp-c-t{display:block;font-size:15px;font-weight:800;line-height:1.25;letter-spacing:-.03em}
+.cmp-c-s{display:block;margin-top:3px;font-size:11px;font-weight:600;color:rgba(255,255,255,.68);letter-spacing:-.01em}
+.cmp-t tbody th{width:112px;font-size:13px;font-weight:800;color:var(--ink);background:var(--bg-soft);letter-spacing:-.02em}
+.cmp-t tbody td{color:var(--ink-2);font-weight:500}
+.cmp-t tbody td.cmp-hi{background:var(--accent-soft);color:var(--ink);font-weight:600}
+.cmp-t tbody tr:last-child th,.cmp-t tbody tr:last-child td{border-bottom:0}
+.cmp-wrap{margin-top:4px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card);box-shadow:var(--shadow-1)}
+.cmp-notes{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px}
+.cmp-notes li{position:relative;padding-left:14px;font-size:12.5px;line-height:1.62;color:var(--ink-2)}
+.cmp-notes li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:#C89B3C}
+.cmp-cta{display:flex;align-items:center;justify-content:flex-start;gap:14px;flex-wrap:wrap;margin-top:18px}
+.cmp-cta p{font-size:13.5px;font-weight:600;color:var(--ink-2)}
+@media (max-width:720px){
+  .cmp-wrap{border:0;border-radius:0;box-shadow:none;background:transparent;overflow:visible;margin-top:0}
+  .cmp-t{display:block;font-size:13px}
+  .cmp-t thead{display:none}
+  .cmp-t tbody{display:grid;gap:9px}
+  .cmp-t tbody tr{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px 10px;box-shadow:var(--shadow-1)}
+  .cmp-t tbody th{display:block;width:auto;background:transparent;padding:0 0 8px;font-size:13.5px;border-bottom:1px solid var(--line-2)}
+  .cmp-t tbody td{display:grid;grid-template-columns:68px minmax(0,1fr);gap:8px;align-items:baseline;padding:7px 0 0;border:0;font-size:12.5px;line-height:1.55;background:transparent}
+  .cmp-t tbody td::before{content:attr(data-label);font-weight:800;color:var(--ink);font-size:12px}
+  .cmp-t tbody td.cmp-hi{background:transparent;color:var(--ink);font-weight:600}
+  .cmp-t tbody td.cmp-hi::before{color:var(--accent-d)}
+  .cmp-cta{flex-direction:column;align-items:stretch;gap:10px}
+  .cmp-cta p{text-align:center}
+  .cmp-cta .btn{width:100%}
+}
+</style>
 </head>
 <body>
 <a class="ye-ribbon" href="#yeBanner" aria-label="2026 연말할인 프로모션 배너 보기">
@@ -802,6 +847,7 @@ body.qm-lock{overflow:hidden}
         <h1><em>20개 금융사</em> <span class="h1-nw">한 번에,</span><br>가장 유리한 신차 출고</h1>
         <p class="lead">렌트사·캐피탈 최저가를 한 화면에서 비교.<br>상담부터 탁송까지 한 번에.</p>
         <div class="hero-chips">
+          <span class="assure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 01-8.5 8.5H7l-4 2 1.2-4.3A8.5 8.5 0 1121 11.5z"/><path d="M8 11.6h.01M12 11.6h.01M16 11.6h.01"/></svg>전화 영업 없음 · 카톡으로 한 번에 비교</span>
           <span><i></i>무보증 0원</span>
           <span><i></i>전국 즉시출고</span>
           <span><i></i>최저가 비교</span>
@@ -934,6 +980,7 @@ body.qm-lock{overflow:hidden}
         <button class="ico" type="button" data-go="zero"><span class="ico-c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12h7"/><path d="M12 8.5v7"/></svg></span><span class="ico-t">보증금 0원</span></button>
         <button class="ico" type="button" data-go="ev"><span class="ico-c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20V8.5a2 2 0 012-2h6a2 2 0 012 2V20"/><path d="M4.5 20h15"/><path d="M11 3v3M13 3v3"/><path d="M10 12h4"/></svg></span><span class="ico-t">친환경·EV</span></button>
         <button class="ico" type="button" data-go="corp"><span class="ico-c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7.5" width="18" height="12.5" rx="2.5"/><path d="M8.5 7.5V6a2 2 0 012-2h3a2 2 0 012 2v1.5"/><path d="M3 12.5h18"/></svg></span><span class="ico-t">법인 리스</span></button>
+        <a class="ico" href="#compare"><span class="ico-c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 9.5h18M9 9.5v10M15 9.5v10"/></svg></span><span class="ico-t">구매방식 비교</span></a>
         <a class="ico" href="#reviews"><span class="ico-c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3.5"/><path d="M10.5 9.2l5 2.8-5 2.8V9.2z"/></svg></span><span class="ico-t">실출고 영상</span></a>
         <a class="ico" href="#faq"><span class="ico-c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 01-8.5 8.5H7l-4 2 1.2-4.3A8.5 8.5 0 1121 11.5z"/><path d="M9.6 9.3a2.5 2.5 0 014.8.9c0 1.7-2.4 2-2.4 3.4"/><path d="M12 16.6h.01"/></svg></span><span class="ico-t">FAQ</span></a>
       </div>
@@ -1825,6 +1872,7 @@ body.qm-lock{overflow:hidden}
       <div class="sec-head">
         <p class="eyebrow">Why chadream</p>
         <h2>차드림이 진행하는 방식</h2>
+        <p class="sub"><b>전화 영업 없음.</b> 먼저 전화로 연락하지 않습니다. 카톡·문자로 비교표만 보내 드리고, 원하실 때만 통화로 안내합니다.</p>
       </div>
       <div class="tgrid">
         <div class="tcard"><p class="tk">01</p><h3>한 번에 비교</h3><p>렌트사·캐피탈에 동시에 넣어 가장 낮은 조건을 찾습니다.</p></div>
@@ -1835,6 +1883,72 @@ body.qm-lock{overflow:hidden}
     </div>
   </section>
 
+
+  <!-- COMPARE : 구매방식 비교 (chazm step1 preview) -->
+  <section class="sec" id="compare">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Compare</p>
+        <h2>한눈에 보는 구매방식 비교</h2>
+        <p class="sub">할부 구매·장기렌트·오토리스는 초기 비용과 매달 나가는 돈의 구조가 다릅니다. 일반적인 기준으로 정리했으니 내 상황에 맞는 방식을 골라 보세요.</p>
+      </div>
+      <div class="cmp-wrap">
+        <table class="cmp-t">
+          <caption class="sr-only">할부 구매, 장기렌트, 오토리스 구매방식 비교표</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="cmp-k">구분</th>
+              <th scope="col"><span class="cmp-c-t">할부 구매</span><span class="cmp-c-s">내 명의 · 취득</span></th>
+              <th scope="col" class="cmp-hi"><span class="cmp-c-t">장기렌트</span><span class="cmp-c-s">렌터카 법인 명의</span></th>
+              <th scope="col"><span class="cmp-c-t">오토리스</span><span class="cmp-c-s">캐피탈 명의</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">초기비용</th>
+              <td data-label="할부 구매">차량가 전액 또는 계약금 + 할부. 취득세·등록비 별도</td>
+              <td data-label="장기렌트" class="cmp-hi">보증금 0원(무보증) 선택 가능. 초기 비용 최소</td>
+              <td data-label="오토리스">보증금·선납금을 넣으면 월 납입금이 낮아짐</td>
+            </tr>
+            <tr>
+              <th scope="row">보험·세금</th>
+              <td data-label="할부 구매">보험료·자동차세 직접 납부</td>
+              <td data-label="장기렌트" class="cmp-hi">보험료·자동차세가 월 납입금에 포함</td>
+              <td data-label="오토리스">보험료·자동차세는 이용자 부담(리스료와 별도)</td>
+            </tr>
+            <tr>
+              <th scope="row">번호판</th>
+              <td data-label="할부 구매">본인 명의 · 일반 번호판</td>
+              <td data-label="장기렌트" class="cmp-hi">렌터카 법인 명의 · 하·허·호 번호판</td>
+              <td data-label="오토리스">캐피탈 명의 · 일반 번호판</td>
+            </tr>
+            <tr>
+              <th scope="row">정비·관리</th>
+              <td data-label="할부 구매">소모품·정비·사고 처리 모두 본인 부담</td>
+              <td data-label="장기렌트" class="cmp-hi">정기점검·소모품 교체 포함. 사고·손상은 별도 정산</td>
+              <td data-label="오토리스">정비·소모품은 이용자 부담</td>
+            </tr>
+            <tr>
+              <th scope="row">추천 대상</th>
+              <td data-label="할부 구매">오래 타고 내 이름의 차로 남기고 싶은 분</td>
+              <td data-label="장기렌트" class="cmp-hi">초기 비용 없이 매달 일정한 비용으로 이용하고 싶은 분</td>
+              <td data-label="오토리스">만기 후 인수해 자산으로 남기려는 분·사업자 비용 처리</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="cmp-notes">
+        <li>세부 포함 항목과 조건은 금융·렌터카사 상품과 계약 조건에 따라 달라집니다. 최종 조건은 무료 견적 상담에서 확인해 드립니다.</li>
+        <li>번호판 표기는 개인 이용 기준이며, 법인 계약·차량가에 따라 기준이 달라질 수 있습니다.</li>
+      </ul>
+      <div class="cmp-cta">
+        <p>내 조건에 맞는 방식으로 비교표를 받아보세요.</p>
+        <button class="btn btn-primary btn-sm" type="button" data-qm-open data-qm-src="compare_table">카톡으로 비교표 받기
+          <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
 
   <!-- PARTNERS -->
   <section class="sec partners" id="partners">
@@ -2672,6 +2786,10 @@ body.qm-lock{overflow:hidden}
           <summary>만기 후 반납·인수·연장은?<span class="pm" aria-hidden="true"></span></summary>
           <div class="a">만기 시 <b>반납 / 인수 / 연장</b> 중에서 고르면 됩니다. 인수 시 잔존가치와 취득세가 따로 발생하고, 반납 시 주행거리 초과·차량 손상 정산이 있습니다. 견적 단계에서 만기 조건까지 함께 안내합니다.</div>
         </details>
+        <details>
+          <summary>견적을 신청하면 전화로 계속 연락이 오나요?<span class="pm" aria-hidden="true"></span></summary>
+          <div class="a">아니요. 차드림은 <b>먼저 전화로 영업하지 않습니다.</b> 신청하신 연락처로 <b>카톡 또는 문자</b>로 20개 금융사 비교표를 보내 드리고, 원하실 때만 통화로 안내합니다.</div>
+        </details>
       </div>
     </div>
   </section>
@@ -2780,7 +2898,8 @@ body.qm-lock{overflow:hidden}
     <button class="qm-x" type="button" data-qm-close aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <p class="qm-eyebrow">Free quote</p>
     <h2 class="qm-h" id="qmTitle">1분 무료 견적 신청</h2>
-    <p class="qm-sub">연락처만 남겨주시면 렌트사·캐피탈 최저가로 다시 연락드립니다. 상담·견적 무료.</p>
+    <p class="qm-sub">연락처만 남겨주시면 렌트사·캐피탈 최저가 비교표를 카톡·문자로 보내 드립니다. 상담·견적 무료.</p>
+    <p class="qm-assure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 01-8.5 8.5H7l-4 2 1.2-4.3A8.5 8.5 0 1121 11.5z"/><path d="M8 11.6h.01M12 11.6h.01M16 11.6h.01"/></svg><span><b>전화 영업 없음.</b> 연락처는 견적 발송에만 쓰이며, 먼저 전화로 영업하지 않습니다. 카톡/문자로 비교표만 보내 드려요.</span></p>
     <div class="qm-sum">
       <span>차종 <b id="qmSumCar">선택 안 함</b></span>
       <span>이용 방식 <b id="qmSumMode">장기렌트</b></span>
@@ -2831,12 +2950,12 @@ body.qm-lock{overflow:hidden}
       <button class="qm-send" type="submit" id="qmSend"><span id="qmSendTxt">견적 신청하기</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
       </button>
-      <p class="qm-note">개인정보는 견적 상담 목적으로만 사용합니다</p>
+      <p class="qm-note">먼저 전화로 영업하지 않습니다 · 연락처는 견적 발송에만 사용합니다</p>
     </form>
     <div class="qm-done" id="qmDone">
       <div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></div>
       <h3>견적 신청이 접수되었습니다</h3>
-      <p>확인 후 가장 좋은 조건으로 연락드리겠습니다.<br>상담·견적은 무료입니다.</p>
+      <p>확인 후 가장 좋은 조건을 카톡·문자로 보내 드리겠습니다.<br>상담·견적은 무료입니다.</p>
       <div class="who" id="qmWho"></div>
       <button class="qm-send" type="button" data-qm-close>닫기</button>
     </div>
